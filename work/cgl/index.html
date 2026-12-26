@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Redesigning the site of CGL 94 et 77, a tenants’ association, around two goals: leading every visitor to a solution, on a CMS any volunteer can run." />
+<link rel="canonical" href="https://quentinbrivet.fr/work/cgl/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Quentin Brivet" />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:title" content="CGL 94 et 77, tenants’ association website — Quentin Brivet" />
+<meta property="og:description" content="Redesigning the site of CGL 94 et 77, a tenants’ association, around two goals: leading every visitor to a solution, on a CMS any volunteer can run." />
+<meta property="og:url" content="https://quentinbrivet.fr/work/cgl/" />
+<meta property="og:image" content="https://quentinbrivet.fr/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="The home page of Quentin Brivet's portfolio" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="CGL 94 et 77, tenants’ association website — Quentin Brivet" />
+<meta name="twitter:description" content="Redesigning the site of CGL 94 et 77, a tenants’ association, around two goals: leading every visitor to a solution, on a CMS any volunteer can run." />
+<meta name="twitter:image" content="https://quentinbrivet.fr/og.png" /><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+<script>/* theme before first paint: saved choice, else light */try{var t=localStorage.getItem('pf.theme.v1');document.documentElement.dataset.theme=t==='dark'?'dark':'light';/* the bar's colour: --bg, whatever the system says */document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=document.documentElement.dataset.theme==='dark'?'#0e0e10':'#ffffff'})}catch(e){}
+/* page hidden until its entrance is set up */document.documentElement.classList.add('is-pending');
+/* home loader: first visit of the session only */try{if(location.pathname==='/'&&!sessionStorage.getItem('pf.loader.v1')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-booting')}catch(e){}</script>
+<!-- boot background: --canvas-bg light / dark (tokens.css isn't loaded yet) -->
+<style>html.is-booting{background:#e5e5e5}html.is-booting[data-theme=dark]{background:#1e1e1e}html.is-booting body{background:0 0}html.is-booting body>:not(#canvas-transition){visibility:hidden;animation:0s 5s forwards pf-boot}html.is-pending body>:not(#canvas-transition){visibility:hidden;animation:0s 4s forwards pf-boot}@keyframes pf-boot{to{visibility:visible}}</style>
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<title>CGL 94 et 77, tenants’ association website — Quentin Brivet</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://quentinbrivet.fr/#quentin","name":"Quentin Brivet","url":"https://quentinbrivet.fr/","image":"https://quentinbrivet.fr/me/quentin.webp","jobTitle":"Product designer and design engineer","email":"mailto:hello@quentinbrivet.fr","address":{"@type":"PostalAddress","addressLocality":"Paris","addressCountry":"FR"},"worksFor":{"@type":"Organization","name":"Withings","url":"https://www.withings.com"},"alumniOf":{"@type":"CollegeOrUniversity","name":"HETIC"},"knowsAbout":["Product design","Design engineering","Design systems","AI workflows","Brand identity"],"sameAs":["https://www.linkedin.com/in/quentin-brivet-ab34581b8","https://dribbble.com/QuentinBrivet","https://www.instagram.com/madebyqwentin/"]},{"@type":"WebSite","@id":"https://quentinbrivet.fr/#website","url":"https://quentinbrivet.fr/","name":"Quentin Brivet","inLanguage":"en","publisher":{"@id":"https://quentinbrivet.fr/#quentin"}},{"@type":"CreativeWork","@id":"https://quentinbrivet.fr/work/cgl/#page","url":"https://quentinbrivet.fr/work/cgl/","name":"CGL 94 et 77","description":"Redesigning the site of CGL 94 et 77, a tenants’ association, around two goals: leading every visitor to a solution, on a CMS any volunteer can run.","inLanguage":"en","isPartOf":{"@id":"https://quentinbrivet.fr/#website"},"headline":"From 100 pages sorted by status to a site that leads every visitor to a volunteer","author":{"@id":"https://quentinbrivet.fr/#quentin"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quentinbrivet.fr/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://quentinbrivet.fr/work/"},{"@type":"ListItem","position":3,"name":"CGL 94 et 77","item":"https://quentinbrivet.fr/work/cgl/"}]}]}</script>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body data-barba="wrapper">
+<a class="skip" href="#main" data-no-barba>Skip to content</a>
+<div class="dock ui-panel">
+  <nav class="site-nav pill-nav" aria-label="Main navigation">
+    <span class="pill-nav__ink" aria-hidden="true"></span>
+    <a href="/" data-nav="home">Home</a>
+    <a href="/work/" data-nav="work">Works</a>
+    <a href="/about/" data-nav="about">About</a>
+  </nav>
+  <nav class="dock-case" aria-label="Case study" hidden>
+    <a class="dock-case__btn dock-case__btn--icon" href="/#works" aria-label="All works" title="All works"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></a>
+    <button class="dock-case__btn dock-case__project" type="button" aria-expanded="false" aria-controls="dock-cases"><i class="dock-case__sq" aria-hidden="true"></i><span class="dock-case__title"></span><svg class="dock-case__chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+    <ul class="dock-case__menu ui-panel" id="dock-cases" hidden></ul>
+  </nav>
+  <span class="dock__sep" aria-hidden="true"></span>
+  <div id="toolbar"></div>
+</div>
+
+<!-- Visuals: the cover, Before, the fiche, the doors, the tokens and the network are the final cut-outs, on the site's plain grey (src/ui/projects.css), After included; end-of-page, search, build-cms and widths are still the first captures, with their own background -->
+<main id="main" tabindex="-1" data-barba="container" data-barba-namespace="project-cgl" data-title="CGL 94 et 77" data-seo-title="CGL 94 et 77, tenants’ association website — Quentin Brivet" class="page page--case" data-description="Redesigning the site of CGL 94 et 77, a tenants’ association, around two goals: leading every visitor to a solution, on a CMS any volunteer can run.">
+  <div class="case p-cgl"><!-- the site's cream and red (src/ui/projects.css): on the container, they'd be wiped by the page transition -->
+  <a class="case-close" href="/" aria-label="Close the case study, back to the home (Escape)" data-tip="Back to home">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </a>
+
+  <!-- the project tag, the heading and the body beside it, then the facts in one line (cards below 960px).
+       The live link isn't here: it goes at the end of the page -->
+  <header class="case-hero" data-comment-anchor="case-hero">
+    <div class="case-hero__head">
+      <p class="case-hero__tag"><span class="sel-bar"><span class="sel-bar__btn"><img class="sel-bar__logo" src="/work/cgl/icon.svg" alt="" width="18" height="18" /><span>CGL 94 et 77</span></span></span></p>
+      <h1 class="case-hero__title" tabindex="-1">From 100 pages sorted by status to a site that leads every visitor to a volunteer</h1>
+    </div>
+    <p class="case-hero__lede" data-comment-anchor="case-lede">The CGL defends tenants in Val-de-Marne and Seine-et-Marne. I redesigned its site around two main goals: lead every visitor to a solution, and build it on a CMS any volunteer can run.</p>
+    <dl class="case-facts">
+      <div><dt>Role</dt><dd>Design, content, CMS, build</dd></div>
+      <div><dt>Team</dt><dd><span class="case-team" role="list" aria-label="Team"><span class="case-team__av" role="listitem" tabindex="0" data-name="Me" aria-label="Me"><img src="/me/quentin.webp" alt="" width="28" height="28" /></span><span class="case-team__av" role="listitem" tabindex="0" data-name="The association’s board" aria-label="The association’s board"><img data-blob="cgl · board" alt="" width="28" height="28" /></span></span></dd></div>
+      <div><dt>Year</dt><dd>Oct 2026 · Freelance</dd></div>
+      <div><dt>Outcome</dt><dd>×2.7 requests a month · 26 guides</dd></div>
+    </dl>
+  </header>
+
+
+  <!-- cover: the new home, desktop and phone; below 760px a portrait crop of the hero -->
+  <figure class="case-cover case-asset--swap" data-comment-anchor="case-cover">
+    <div class="case-asset__frame case-asset__desk"><img src="/work/cgl/cover.webp" srcset="/work/cgl/cover-1200.webp 1200w, /work/cgl/cover.webp 2480w" sizes="(max-width: 1100px) 100vw, (max-width: 1919px) 1100px, 1240px" alt="The new home on desktop and iPhone: “Un problème de logement dans le 94 et le 77 ?”, Nous contacter first." width="2480" height="1396" decoding="async" /></div>
+    <div class="case-asset__frame case-asset__phone"><img src="/work/cgl/cover-mobile.webp" alt="The new home on desktop, cropped to the hero: “Un problème de logement dans le 94 et le 77 ?”, Nous contacter first." width="1616" height="1858" decoding="async" /></div>
+  </figure>
+
+  <article class="case-body">
+    <!-- Before / After / Bridge: the old site through a visitor's eyes, the new one in one asset, then the decisions between them -->
+    <section class="case-section" aria-labelledby="case-chapter-1-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-chapter-1">
+        <span class="case-chapter__eyebrow">Before</span>
+        <h2 class="case-chapter__title" id="case-chapter-1-title">A hundred pages, sorted by who you are, not by what’s wrong</h2>
+      </header>
+      <p data-comment-anchor="case-text-before">The CGL helps tenants with unpaid rent, a deposit that won’t come back or repairs that never happen, and supports the tenant groups that form in social housing. The old site was a WordPress last fed in August 2021.</p>
+      </div>
+
+      <!-- asset, wide: the old home next to the new one -->
+      <figure class="case-asset" data-comment-anchor="case-before">
+        <div class="case-asset__frame"><img src="/work/cgl/before.webp" srcset="/work/cgl/before-1200.webp 1200w, /work/cgl/before.webp 2480w" sizes="(max-width: 1100px) 100vw, (max-width: 1919px) 1100px, 1240px" alt="The old lacgl94.fr home, red banner, menus by legal status and a wall of articles, next to the new home: “Un problème de logement dans le 94 et le 77 ?”, then two doors, Je suis locataire and Je veux créer ou rejoindre une amicale." width="2480" height="1396" loading="lazy" decoding="async" /></div>
+        <figcaption>The old home and the new one: menus by legal status and a wall of articles, against one question and two doors.</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="case-section" aria-labelledby="case-chapter-2-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-chapter-2">
+        <span class="case-chapter__eyebrow">After</span>
+        <h2 class="case-chapter__title" id="case-chapter-2-title">One question on arrival, and every path ends with a volunteer</h2>
+      </header>
+      </div>
+
+      <!-- asset, wide: the same visitor's path on the new site, in three phones -->
+      <figure class="case-asset" data-comment-anchor="case-after">
+        <div class="case-asset__frame"><img src="/work/cgl/after.webp" srcset="/work/cgl/after-1200.webp 1200w, /work/cgl/after.webp 2480w" sizes="(max-width: 1100px) 100vw, (max-width: 1919px) 1100px, 1240px" alt="The same path on the new site, on three phones: the home, a tenant guide on mandatory diagnostics, and the contact form, “Écrivez-nous”." width="2480" height="1396" loading="lazy" decoding="async" /></div>
+        <figcaption>The same visitor, the same problem: three steps from the home to a volunteer.</figcaption>
+      </figure>
+
+      <!-- asset, wide: the old eviction page next to the rewritten unpaid-rent guide -->
+      <figure class="case-asset" data-comment-anchor="case-fiche">
+        <div class="case-asset__frame"><img src="/work/cgl/fiche-before-after.webp" srcset="/work/cgl/fiche-before-after-1200.webp 1200w, /work/cgl/fiche-before-after.webp 2480w" sizes="(max-width: 1100px) 100vw, (max-width: 1919px) 1100px, 1240px" alt="The rewritten guide “Loyer impayé : que faire quand vous ne pouvez plus payer ?”, with its summary, table of contents and numbered first steps, over the old eviction notice page." width="2480" height="1396" loading="lazy" decoding="async" /></div>
+        <figcaption>The old eviction page under the guide that replaced it: a summary, a table of contents, numbered first steps.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" aria-labelledby="case-chapter-3-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-chapter-3">
+        <span class="case-chapter__eyebrow">Bridge</span>
+        <h2 class="case-chapter__title" id="case-chapter-3-title">Four decisions between the two sites</h2>
+      </header>
+      <p data-comment-anchor="case-text-bridge">I set the structure with the client and the content model before any code, designed in Figma and built with Claude Code. What made the difference were a few choices, each with something given up.</p>
+      <p data-comment-anchor="case-decision-problems"><b>1 · Problems, not statuses.</b> The home asks one question: are you a tenant with a problem, or a tenant group? Two doors, green for tenants, blue for tenant groups, carried through every page behind them. Anyone the association can’t help is pointed to the right place instead of filling in a form for nothing.</p>
+      </div>
+
+      <!-- asset, stack: the tenant door wide, then the amicale door on phone and desktop -->
+      <figure class="case-asset" data-comment-anchor="case-doors">
+        <div class="case-asset__grid case-asset__grid--split">
+          <div class="case-asset__cell case-asset__cell--wide"><img src="/work/cgl/door-locataire.webp" srcset="/work/cgl/door-locataire-1200.webp 1200w, /work/cgl/door-locataire.webp 2480w" sizes="(max-width: 1100px) 100vw, (max-width: 1919px) 1100px, 1240px" alt="The tenant side: a green tag, “Droits des locataires : trouvez votre situation” on a phone, the practical guides filtered by theme on desktop." width="2480" height="1396" loading="lazy" decoding="async" /></div>
+          <div class="case-asset__cell"><img src="/work/cgl/door-amicale.webp" alt="The amicale side on a phone: a blue tag, “Créer une association de locataires dans le 94 ou le 77”." width="1644" height="1725" loading="lazy" decoding="async" /></div>
+          <div class="case-asset__cell"><img src="/work/cgl/door-amicale-desk.webp" alt="The amicale page on desktop: an independent association with salaried lawyers, then creating an amicale in four steps." width="1644" height="1725" loading="lazy" decoding="async" /></div>
+        </div>
+        <figcaption>One colour per door, kept on every page behind it.</figcaption>
+      </figure>
+
+      <div class="case-text">
+      <p data-comment-anchor="case-decision-contact"><b>2 · One main action: talk to someone.</b> The main button always leads to contact, then to an in-person meeting, in that order, everywhere. Every “Nous contacter” opens the same form, which adapts to the subject it was opened from, seven in all. No page is a dead end: each closes on a few ways out and a last call to talk.</p>
+      </div>
+
+      <!-- asset, wide (swap): the end of every page, the next steps, the last call to talk, the footer; a phone crop below 760px -->
+      <figure class="case-asset case-asset--swap" data-comment-anchor="case-end-of-page">
+        <div class="case-asset__frame case-asset__desk"><img src="/work/cgl/end-of-page.webp" srcset="/work/cgl/end-of-page-1200.webp 1200w, /work/cgl/end-of-page.webp 2200w" sizes="(max-width: 1100px) 100vw, (max-width: 1919px) 1100px, 1240px" alt="The end of a page: “Continuer votre parcours” with three cards, a black block “Une question ? Parlons-en, c’est gratuit.” with Nous contacter and Nous rencontrer, then the footer." width="2200" height="1238" loading="lazy" decoding="async" /></div>
+        <div class="case-asset__frame case-asset__phone"><img src="/work/cgl/end-of-page-mobile.webp" alt="The end of a page on a phone: “Continuer votre parcours” with three stacked cards, then the black block “Une question ? Parlons-en, c’est gratuit.”" width="1292" height="1486" loading="lazy" decoding="async" /></div>
+        <figcaption>Every page ends the same way: three ways on, then a last call to talk.</figcaption>
+      </figure>
+
+      <div class="case-text">
+      <p data-comment-anchor="case-decision-search"><b>3 · Search: out, then back in.</b> The first version had no search and no analytics. I put search back after looking at who reads the guides: older people typing their own words, <em>caution</em>, <em>huissier</em>, <em>proprio</em>, rarely the legal term. It forgives a typo, knows the synonyms, and opens as a panel under the header.</p>
+      </div>
+
+      <!-- asset, wide: the search panel on a colloquial query -->
+      <figure class="case-asset" data-comment-anchor="case-search">
+        <div class="case-asset__frame"><img src="/work/cgl/search.webp" srcset="/work/cgl/search-1200.webp 1200w, /work/cgl/search.webp 2480w" sizes="(max-width: 1100px) 100vw, (max-width: 1919px) 1100px, 1240px" alt="The search page on “charges”: 14 results, the guides first, on desktop and phone." width="2480" height="1396" loading="lazy" decoding="async" /></div>
+        <figcaption>Searched in the reader’s words, answered in the guides’.</figcaption>
+      </figure>
+
+      <div class="case-text">
+      <p data-comment-anchor="case-decision-claims"><b>4 · Nothing the old site didn’t say.</b> The practical guides, the <em>fiches</em>, are the heart of the site. I had the old site scraped into text, rewrote 20 guides from it in plain language and added 6 that people were searching for. Each has a table of contents that follows you, numbered steps and the guides that come next. The wording changed; the legal claims didn’t.</p>
+      </div>
+
+      <!-- asset, narrow: the national network, kept word for word in substance -->
+      <figure class="case-asset case-asset--narrow" data-comment-anchor="case-network">
+        <div class="case-asset__frame"><img src="/work/cgl/network.webp" alt="On a phone: “Membre de la Confédération Générale du Logement, créée en 1957”, the national bodies the CGL sits on, and a link to the national site." width="1616" height="1858" loading="lazy" decoding="async" /></div>
+        <figcaption>Same claims as before, the national seats and the dates, in shorter sentences.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" aria-labelledby="case-chapter-4-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-chapter-4">
+        <span class="case-chapter__eyebrow">The other user</span>
+        <h2 class="case-chapter__title" id="case-chapter-4-title">A CMS an older volunteer can use</h2>
+      </header>
+      <p data-comment-anchor="case-text-cms">The site is only as good as the last person who updated it. I went through Prismic as an editor would and took out everything that asked a question they couldn’t answer. Blocks got plain-French names, “Grand bandeau de l’accueil” instead of <em>hero</em>, and a picture of each of their 25 variations. Settings went from ten tabs to six, 17 of 22 technical anchor fields went away, and the fields that remain have limits.</p>
+      </div>
+
+      <!-- asset, wide: Prismic, a guide open with its blocks -->
+      <figure class="case-asset" data-comment-anchor="case-build-cms">
+        <div class="case-asset__frame"><img src="/work/cgl/build-cms.webp" srcset="/work/cgl/build-cms-1200.webp 1200w, /work/cgl/build-cms.webp 2400w" sizes="(max-width: 1100px) 100vw, (max-width: 1919px) 1100px, 1240px" alt="Prismic with a guide open: its blocks listed in plain French, the fields of the first one below." width="2400" height="1350" loading="lazy" decoding="async" /></div>
+        <figcaption>The CMS was finished before the site had a single page.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" aria-labelledby="case-chapter-5-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-chapter-5">
+        <span class="case-chapter__eyebrow">Build</span>
+        <h2 class="case-chapter__title" id="case-chapter-5-title">Content first, the CMS second, the front last</h2>
+      </header>
+      <p data-comment-anchor="case-text-build">The order did most of the work. Each step settled what the next one would build on, so nothing had to be redone once the code started.</p>
+      <p data-comment-anchor="case-build-1"><b>The structure, with the client.</b> Before anything else I specified the paths I saw: a tenant in trouble, a group starting a tenant association, a member, a volunteer. Then I had the whole old site scraped into text and, from that content and those paths, built low-fidelity wireframes with AI. I took them to the association and we refined them together, page after page, until the whole structure was agreed.</p>
+      <p data-comment-anchor="case-build-design"><b>Then the design system, in Figma.</b> On that structure I designed the system, tokens, type, components, and the blocks that carry the site: the page headers, the two doors, the guide. Pencil came after, as the way to hand the mock-ups to Claude Code, frame by frame.</p>
+      <p data-comment-anchor="case-build-2"><b>Every field decided before any code.</b> From what we had agreed with the client, I wrote the content model in full: every page type, every block, every field, with its variations. Then I designed those blocks in Figma against that list, so each one already knew what an editor would fill in.</p>
+      <p data-comment-anchor="case-build-3"><b>The CMS, set up in one go.</b> The model went into Prismic by script: page types, blocks, fields, plain-French labels and a picture for each variation. The old guides were migrated into it, ready for the association to review and publish.</p>
+      <p data-comment-anchor="case-build-4"><b>The front, one block at a time.</b> With Claude Code, each block was coded from its frame, alone on a design system page with sample content, checked at four widths, then wired to its block in Prismic before the next one started.</p>
+      <div class="case-tools" data-comment-anchor="case-tools">
+        <span class="case-tools__label">Built with</span>
+        <ul aria-label="Tools"><li tabindex="0" data-tip="Figma"><img src="/objects/figma.webp" alt="Figma" width="64" height="64" draggable="false" /></li><li tabindex="0" data-tip="Pencil"><img src="/objects/pen-dev.webp" alt="Pencil" width="64" height="64" draggable="false" /></li><li tabindex="0" data-tip="Claude Code"><img src="/objects/claude-code.webp" alt="Claude Code" width="64" height="64" draggable="false" /></li><li tabindex="0" data-tip="Vercel"><img src="/objects/vercel.webp" alt="Vercel" width="64" height="64" draggable="false" /></li><li tabindex="0" data-tip="Prismic"><img src="/objects/prismic.webp" alt="Prismic" width="64" height="64" draggable="false" /></li></ul>
+      </div>
+      </div>
+
+      <!-- asset, wide: one page at the four widths every block was checked at -->
+      <figure class="case-asset" data-comment-anchor="case-widths">
+        <div class="case-asset__frame"><img src="/work/cgl/widths.webp" srcset="/work/cgl/widths-1200.webp 1200w, /work/cgl/widths.webp 2400w" sizes="(max-width: 1100px) 100vw, (max-width: 1919px) 1100px, 1240px" alt="The amicales page at 375, 768, 1024 and 1440 pixels wide." width="2400" height="1350" loading="lazy" decoding="async" /></div>
+      </figure>
+    </section>
+  </article>
+
+  <nav class="case-next-wrap" aria-label="Next case study" data-comment-anchor="case-next">
+    <p class="case-next-wrap__label">Next case study</p>
+    <a class="work case-next p-neomind" href="/work/neomind/">
+      <span class="work__media case-next__media"><picture><source media="(max-width: 1024px)" srcset="/work/neomind/card-mobile.webp" width="716" height="732" /><img src="/work/neomind/card.webp" alt="" width="1214" height="754" loading="lazy" decoding="async" /></picture></span>
+      <span class="work__meta"><b>Neomind Advisory</b><em>2025</em><span class="work__role">Web · Brand</span></span>
+    </a>
+  </nav>
+  </div>
+</main>
+<button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode (D)" title="Theme — D">
+  <span class="theme-btn__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></span>
+  <span class="theme-btn__label">Light</span>
+</button>
+<div id="comment-layer" aria-label="Comments"></div>
+<div id="canvas-transition" aria-hidden="true"></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+</body>
+</html>
