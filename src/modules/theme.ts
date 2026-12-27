@@ -253,7 +253,7 @@ function playVariablesPanel(opts: {
   const panelRect = panel.getBoundingClientRect();
   const targetCell = cells(to)[0].getBoundingClientRect();
   const closeRect = panel.querySelector<HTMLElement>('.vp-close')!.getBoundingClientRect();
-  const cursor = createCursors(cursorLayer, 1, [from?.who ?? 'Saruman'])[0];
+  const cursor = createCursors(cursorLayer, 1, [from?.who ?? 'Spider-Man Noir'])[0];
   const btnMid = { x: btnRect.left + btnRect.width / 2, y: btnRect.top + btnRect.height / 2 };
   const colPt = {
     x: targetCell.left + targetCell.width * 0.45,

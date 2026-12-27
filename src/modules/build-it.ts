@@ -80,7 +80,7 @@ function setupBuild(block: HTMLElement): () => void {
   const pre = createEl('pre', { class: 'build-code', 'aria-hidden': 'true' }, code);
   block.append(bar, pre);
 
-  const crew = createCrew(block, ['Morgana', 'Saruman', 'Dumbledore']);
+  const crew = createCrew(block, ['Spider-Gwen', 'Spider-Man Noir', 'Spider-Punk']);
   let sel: HTMLDivElement | null = null;
   let tl: gsap.core.Timeline | null = null;
   let state: 'design' | 'building' | 'live' = 'design';
@@ -155,18 +155,18 @@ function setupBuild(block: HTMLElement): () => void {
         setState('live');
       },
     });
-    tl.add(crew.enter('Morgana', crew.at(design, 0.06, 0.04)), 0)
-      .add(crew.click('Morgana'), 0.62)
+    tl.add(crew.enter('Spider-Gwen', crew.at(design, 0.06, 0.04)), 0)
+      .add(crew.click('Spider-Gwen'), 0.62)
       .call(
         () => {
-          sel = makeSel('Morgana', agentInfo('Morgana')?.color || 'var(--agent-pink)');
+          sel = makeSel('Spider-Gwen', agentInfo('Spider-Gwen')?.color || 'var(--agent-pink)');
           gsap.set(sel, relBox(block, design));
           crew.layer.before(sel);
         },
         undefined,
         0.66,
       )
-      .add(() => { crew.say('Morgana', 'On it.', 0.3); }, 0.7)
+      .add(() => { crew.say('Spider-Gwen', 'On it.', 0.3); }, 0.7)
       .fromTo(pre, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: DUR.base, ease: EASE.out }, 0.9);
 
     typeLines(CODE_LINES, 1);
@@ -174,8 +174,8 @@ function setupBuild(block: HTMLElement): () => void {
     dRows.forEach((row, i) => {
       const at = 1.5 + i * 0.22;
       const lr = lRows[Math.min(i, lRows.length - 1)];
-      tl!.add(() => { crew.move('Morgana', crew.at(row, 0.7, 0.5), 0.18); }, at - 0.18)
-        .add(crew.click('Morgana'), at)
+      tl!.add(() => { crew.move('Spider-Gwen', crew.at(row, 0.7, 0.5), 0.18); }, at - 0.18)
+        .add(crew.click('Spider-Gwen'), at)
         .to(row, { autoAlpha: 0, y: -4, duration: 0.18 }, at);
       if (lRows[i]) {
         tl!.to(lr, { autoAlpha: 1, y: 0, duration: DUR.base, ease: EASE.out }, at + 0.05);
@@ -198,20 +198,20 @@ function setupBuild(block: HTMLElement): () => void {
       .add(() => {
         if (sel) gsap.to(sel, { ...relBox(block, live), duration: DUR.base, ease: EASE.move });
       }, tEnd + 0.1)
-      .add(() => { crew.leave('Morgana'); }, tEnd + 0.3);
+      .add(() => { crew.leave('Spider-Gwen'); }, tEnd + 0.3);
 
     const tSar = tEnd + 0.4;
-    tl.add(crew.enter('Saruman', crew.at(live, 0.72, 0.16), 0.55), tSar)
-      .add(crew.click('Saruman'), tSar + 0.6)
+    tl.add(crew.enter('Spider-Man Noir', crew.at(live, 0.72, 0.16), 0.55), tSar)
+      .add(crew.click('Spider-Man Noir'), tSar + 0.6)
       .call(() => live.classList.remove('is-raw'), undefined, tSar + 0.62)
-      .add(() => { crew.say('Saruman', 'Kura’s tokens. Not mine, for once.', 1.2); }, tSar + 0.65);
+      .add(() => { crew.say('Spider-Man Noir', 'Tokens match. Case closed.', 1.2); }, tSar + 0.65);
     typeLines(TOKEN_LINES, tSar + 0.7);
-    tl.add(() => { crew.leave('Saruman'); }, tSar + 2.1);
+    tl.add(() => { crew.leave('Spider-Man Noir'); }, tSar + 2.1);
 
     const tDum = tSar + 1.6;
-    tl.add(crew.enter('Dumbledore', crew.at(lRows[1] || live, 0.55, 0.6), 0.6), tDum)
-      .add(() => { crew.say('Dumbledore', 'Same as in the product. All good.', 1.4); }, tDum + 0.65)
-      .add(() => { crew.leave('Dumbledore'); }, tDum + 2.6)
+    tl.add(crew.enter('Spider-Punk', crew.at(lRows[1] || live, 0.55, 0.6), 0.6), tDum)
+      .add(() => { crew.say('Spider-Punk', 'No broken rules. Ship it.', 1.4); }, tDum + 0.65)
+      .add(() => { crew.leave('Spider-Punk'); }, tDum + 2.6)
       .to(pre, { autoAlpha: 0, duration: 0.3 }, tDum + 2.5)
       .add(() => {
         if (sel) {

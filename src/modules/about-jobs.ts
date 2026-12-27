@@ -264,7 +264,7 @@ function buildJobs(about: HTMLElement): JobDef[] {
   return [
     {
       id: 'team-grid',
-      who: 'Morgana',
+      who: 'Spider-Gwen',
       section: 'team',
       find: () => getTeam(true),
       play(k, el) {
@@ -328,12 +328,12 @@ function buildJobs(about: HTMLElement): JobDef[] {
     },
     {
       id: 'team-order',
-      who: 'Morgana',
+      who: 'Spider-Gwen',
       section: 'team',
       fragile: true,
       find: () => getTeam(false),
       play(k, el) {
-        const me = el.querySelector<HTMLElement>('[data-agent="Morgana"]');
+        const me = el.querySelector<HTMLElement>('[data-agent="Spider-Gwen"]');
         const other = (me?.previousElementSibling || me?.nextElementSibling) as HTMLElement | null;
         if (!me || !other) return;
         const above = me.previousElementSibling === other;
@@ -381,7 +381,7 @@ function buildJobs(about: HTMLElement): JobDef[] {
     },
     {
       id: 'resize',
-      who: 'Panoramix',
+      who: 'Spider-Man 2099',
       section: 'intro',
       find: () => q('.about__avatar'),
       play(k, el) {
@@ -418,7 +418,7 @@ function buildJobs(about: HTMLElement): JobDef[] {
     },
     {
       id: 'upload',
-      who: 'Panoramix',
+      who: 'Spider-Man 2099',
       section: 'toolkit',
       room: 60,
       find: () => (folder && getSwap(folder) ? folder : null),
@@ -471,7 +471,7 @@ function buildJobs(about: HTMLElement): JobDef[] {
     },
     {
       id: 'easing',
-      who: 'Gandalf',
+      who: 'Peter Parker',
       section: 'now',
       room: 220,
       find: () => q('.now__card'),
@@ -591,7 +591,7 @@ function buildJobs(about: HTMLElement): JobDef[] {
     },
     {
       id: 'radius',
-      who: 'Saruman',
+      who: 'Spider-Man Noir',
       section: 'intro',
       find: () => q('.glossy--email'),
       play(k, el) {
@@ -636,7 +636,7 @@ function buildJobs(about: HTMLElement): JobDef[] {
     },
     {
       id: 'button-fill',
-      who: 'Saruman',
+      who: 'Spider-Man Noir',
       section: 'intro',
       room: 140,
       find: () => q('.glossy--email'),
@@ -703,7 +703,7 @@ function buildJobs(about: HTMLElement): JobDef[] {
     },
     {
       id: 'rewrite',
-      who: 'Merlin',
+      who: 'Miles Morales',
       section: 'intro',
       find: () => {
         const p = q('.about__intro .about__claim');
@@ -774,7 +774,7 @@ function buildJobs(about: HTMLElement): JobDef[] {
     },
     {
       id: 'status',
-      who: 'Jafar',
+      who: 'Spider-Man India',
       section: 'now',
       find: () => q('.now__state'),
       play(k, el) {
@@ -810,7 +810,7 @@ function buildJobs(about: HTMLElement): JobDef[] {
     },
     {
       id: 'focus',
-      who: 'Dumbledore',
+      who: 'Spider-Punk',
       section: 'intro',
       find: () => q('.glossy--email'),
       play(k, el) {

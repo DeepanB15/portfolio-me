@@ -4,10 +4,10 @@ import { createCrew } from './crew';
 import { initBuildIt } from './build-it';
 
 const NEXT_STEPS = [
-  { who: 'Panoramix', box: [0.56, 0.16, 0.36, 0.42], kind: 'img', line: 'Exporting the cover…' },
-  { who: 'Morgana', box: [0.56, 0.66, 0.24, 0.05], kind: 'line' },
-  { who: 'Morgana', box: [0.56, 0.75, 0.15, 0.05], kind: 'line' },
-  { who: 'Panoramix', box: [0.83, 0.66, 0.09, 0.14], kind: 'img', line: 'One more. Then lunch.' },
+  { who: 'Spider-Man 2099', box: [0.56, 0.16, 0.36, 0.42], kind: 'img', line: 'Exporting the cover…' },
+  { who: 'Spider-Gwen', box: [0.56, 0.66, 0.24, 0.05], kind: 'line' },
+  { who: 'Spider-Gwen', box: [0.56, 0.75, 0.15, 0.05], kind: 'line' },
+  { who: 'Spider-Man 2099', box: [0.83, 0.66, 0.09, 0.14], kind: 'img', line: 'Canon event. Shipped.' },
 ] as const;
 
 const NEXT_PCT = [0, 38, 61, 77, 89];
@@ -36,7 +36,7 @@ function initNextCase(container: HTMLElement): () => void {
     return () => blocks.forEach((b) => b.el.remove());
   }
   gsap.set(blocks.map((b) => b.el), { autoAlpha: 0 });
-  const crew = createCrew(media, ['Panoramix', 'Morgana']);
+  const crew = createCrew(media, ['Spider-Man 2099', 'Spider-Gwen']);
   let tl: gsap.core.Timeline | null = null;
   const play = () => {
     setPct(0);

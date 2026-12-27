@@ -4,6 +4,7 @@ export interface AgentDef {
   name: string;
   color: string;
   job: string;
+  avatar?: string;
   face: { shape: number; hue: number };
 }
 
@@ -34,13 +35,13 @@ export interface BlobLook {
 }
 
 export const AGENTS: AgentDef[] = [
-  { name: 'Merlin', color: 'var(--agent-cyan)', job: 'Copy', face: { shape: 0.82, hue: 235 } },
-  { name: 'Morgana', color: 'var(--agent-pink)', job: 'Front-end', face: { shape: 0.93, hue: 345 } },
-  { name: 'Gandalf', color: 'var(--agent-purple)', job: 'Motion', face: { shape: 0.965, hue: 298 } },
-  { name: 'Jafar', color: 'var(--agent-orange)', job: 'Data', face: { shape: 0.99, hue: 34 } },
-  { name: 'Saruman', color: 'var(--agent-slate)', job: 'Design system', face: { shape: 0.54, hue: 264 } },
-  { name: 'Dumbledore', color: 'var(--agent-amber)', job: 'Quality', face: { shape: 0.1, hue: 69 } },
-  { name: 'Panoramix', color: 'var(--agent-green)', job: 'Assets', face: { shape: 0.89, hue: 152 } },
+  { name: 'Miles Morales', color: 'var(--agent-cyan)', job: 'Copy', avatar: '/me/agents/miles-morales.webp', face: { shape: 0.82, hue: 235 } },
+  { name: 'Spider-Gwen', color: 'var(--agent-pink)', job: 'Front-end', avatar: '/me/agents/spider-gwen.webp', face: { shape: 0.93, hue: 345 } },
+  { name: 'Peter Parker', color: 'var(--agent-purple)', job: 'Motion', avatar: '/me/agents/peter-parker.webp', face: { shape: 0.965, hue: 298 } },
+  { name: 'Spider-Man India', color: 'var(--agent-orange)', job: 'Data', avatar: '/me/agents/spider-man-india.webp', face: { shape: 0.99, hue: 34 } },
+  { name: 'Spider-Man Noir', color: 'var(--agent-slate)', job: 'Design system', avatar: '/me/agents/spider-man-noir.webp', face: { shape: 0.54, hue: 264 } },
+  { name: 'Spider-Punk', color: 'var(--agent-amber)', job: 'Quality', avatar: '/me/agents/spider-punk.webp', face: { shape: 0.1, hue: 69 } },
+  { name: 'Spider-Man 2099', color: 'var(--agent-green)', job: 'Assets', avatar: '/me/agents/spider-man-2099.webp', face: { shape: 0.89, hue: 152 } },
 ];
 
 export const agentInfo = (name: string): AgentDef | null =>
@@ -57,13 +58,13 @@ CustomEase.create(
 );
 
 const GAITS: Record<string, AgentGait> = {
-  Gandalf: { curve: 0.8, ease: 'sine.inOut', pace: 0.75 },
-  Jafar: { curve: 1.6, ease: 'gait.sneak', swerve: 0.25, flinch: true },
-  Merlin: { curve: 1.8, ease: 'power1.inOut', overshoot: 0.1, distracted: true },
-  Panoramix: { straight: true, ease: 'back.out(1.7)', pace: 1.7 },
-  Saruman: { straight: true, ease: 'expo.out', snap: 8 },
-  Morgana: { curve: 0.8, ease: 'power3.out', adjust: true },
-  Dumbledore: { curve: 1.3, ease: 'sine.inOut', pace: 0.8, approach: true },
+  'Peter Parker': { curve: 0.8, ease: 'sine.inOut', pace: 0.75 },
+  'Spider-Man India': { curve: 1.6, ease: 'gait.sneak', swerve: 0.25, flinch: true },
+  'Miles Morales': { curve: 1.8, ease: 'power1.inOut', overshoot: 0.1, distracted: true },
+  'Spider-Man 2099': { straight: true, ease: 'back.out(1.7)', pace: 1.7 },
+  'Spider-Man Noir': { straight: true, ease: 'expo.out', snap: 8 },
+  'Spider-Gwen': { curve: 0.8, ease: 'power3.out', adjust: true },
+  'Spider-Punk': { curve: 1.3, ease: 'sine.inOut', pace: 0.8, approach: true },
 };
 
 export function getGait(who: string | AgentGait | { name?: string; a?: { name?: string } } | null | undefined): AgentGait | null {
@@ -726,6 +727,8 @@ export function createBlobSvgString(name: string, look: BlobLook = {}): string {
 }
 
 export function createBlobDataUri(name: string, look: BlobLook = {}): string {
+  const avatar = agentInfo(name)?.avatar;
+  if (avatar) return avatar;
   return (
     'data:image/svg+xml,' +
     createBlobSvgString(name, look)
@@ -742,6 +745,16 @@ export function createBlobEl(
   opts: { animate?: boolean | 'hover' | 'always'; cls?: string; look?: BlobLook } = {},
 ): HTMLImageElement | SVGSVGElement {
   const { animate = false, cls = '', look = {} } = opts;
+  const avatar = agentInfo(name)?.avatar;
+  if (avatar) {
+    const img = document.createElement('img');
+    img.className = `cm-blob cm-blob--img ${cls}`.trim();
+    img.src = avatar;
+    img.alt = '';
+    img.decoding = 'async';
+    img.draggable = false;
+    return img;
+  }
   if (!animate) {
     const img = document.createElement('img');
     img.className = `cm-blob ${cls}`.trim();

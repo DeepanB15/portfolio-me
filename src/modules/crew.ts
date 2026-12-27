@@ -2,7 +2,7 @@ import { gsap, EASE, DUR, createEl } from './motion';
 import { AGENTS, agentInfo, agentLook, applyGait, createBlobEl } from './blob';
 
 export const CURSOR_NAMES = AGENTS.map((a) => a.name);
-export const CHAOS_DEFAULT_CURSORS = ['Gandalf', 'Dumbledore', 'Jafar', 'Merlin', 'Saruman'];
+export const CHAOS_DEFAULT_CURSORS = ['Peter Parker', 'Spider-Punk', 'Spider-Man India', 'Miles Morales', 'Spider-Man Noir'];
 
 export const cursorArrowSvg = (color = 'var(--c)'): string =>
   `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1.2 14 6.6l-5.4 1.5-2.2 5.6z" style="fill:${color};stroke:var(--on-dark)" stroke-width="1.2" stroke-linejoin="round"/></svg>`;

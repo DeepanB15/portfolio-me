@@ -121,6 +121,9 @@ function measureEyes(svg: Element) {
 
 export function attachGaze(el: Element, opts: GazeOptions = {}): GazeHandle {
   const htmlEl = el as HTMLElement | SVGElement;
+  if (htmlEl.tagName === 'IMG') {
+    return { lookAt() {}, remeasure() {}, stop() {} };
+  }
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const settle = opts.settle ?? 110;

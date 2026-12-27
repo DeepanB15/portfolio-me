@@ -230,16 +230,16 @@ Plus persistent top-right **`.ab-presence`** avatar stack (Deepan + 4 visible ag
 6. **Off the clock** (`.offc`, `data-comment-anchor="about-off"`):
    - `"Outside work, I tinker with agentic tools, contribute to open source, and keep building, breaking and shipping things."`
 7. **Team** (`.about__team`, `data-comment-anchor="about-team"`):
-   | Name | Spec | Role | Color Token | Blobatar (`hue` / `shape`) | Gait | Description |
+   | Name | Spec | Role | Color Token | Avatar | Gait | Description |
    | --- | --- | --- | --- | --- | --- | --- |
    | **Deepan** | Direction | AI Engineer & Freelancer | `--accent` | Photo (`/me/quentin.webp`) | — | Writes briefs, sets direction, approves every pixel. |
-   | **Merlin** | Copy | Content & microcopy | `--agent-cyan` | `235` / `0.82` | `curve: 1.8`, `power1.inOut`, overshoot `0.1`, distracted | Case study structure, UI labels, alt text, errors. |
-   | **Morgana** | Front-end | Components & interactions | `--agent-pink` | `345` / `0.93` | `curve: 0.8`, `power3.out`, adjust | Cards, dock, comment composer, case study blocks. |
-   | **Gandalf** | Motion | Animation & transitions | `--agent-purple` | `298` / `0.965` | `curve: 0.8`, `sine.inOut`, pace `0.75` | GSAP timelines, canvas transitions, home deal, tour. |
-   | **Jafar** | Data | Backend & comments | `--agent-orange` | `34` / `0.99` | `curve: 1.6`, `gait.sneak`, swerve `0.25`, flinch | Comment pinning, email delivery & replies. |
-   | **Saruman** | Design system | Tokens & theming | `--agent-slate` | `264` / `0.54` | `straight`, `expo.out`, snap `8` | CSS tokens synced with Figma variables, light/dark modes. |
-   | **Dumbledore** | Quality | Accessibility & review | `--agent-amber` | `69` / `0.1` | `curve: 1.3`, `sine.inOut`, pace `0.8`, approach | Contrast ratios, keyboard paths, reduced motion, PR review. |
-   | **Panoramix** | Assets | Images & performance | `--agent-green` | `152` / `0.89` | `straight`, `back.out(1.7)`, pace `1.7` | Asset sizing, compression, lazy loading. |
+   | **Miles Morales** | Copy | Content & microcopy | `--agent-cyan` | `/me/agents/miles-morales.webp` | `curve: 1.8`, `power1.inOut`, overshoot `0.1`, distracted | Drafts and tightens the words with fresh voice: case study structure, UI labels, alt text and error messages. |
+   | **Spider-Gwen** | Front-end | Components & interactions | `--agent-pink` | `/me/agents/spider-gwen.webp` | `curve: 0.8`, `power3.out`, adjust | Builds the UI components in rhythm: work cards, dock, comment composer and case study blocks. |
+   | **Peter Parker** | Motion | Animation & transitions | `--agent-purple` | `/me/agents/peter-parker.webp` | `curve: 0.8`, `sine.inOut`, pace `0.75` | Wires the GSAP timelines: canvas page transitions, home card deal and smooth scroll. Tuned frame by frame. |
+   | **Spider-Man India** | Data | Comments & state | `--agent-orange` | `/me/agents/spider-man-india.webp` | `curve: 1.6`, `gait.sneak`, swerve `0.25`, flinch | Keeps pinned comments, local storage and cross-tab sync running smoothly — never missing a beat. |
+   | **Spider-Man Noir** | Design system | Tokens & theming | `--agent-slate` | `/me/agents/spider-man-noir.webp` | `straight`, `expo.out`, snap `8` | Guards the CSS tokens in monochrome precision: spacing, type, colour and both light and dark modes. |
+   | **Spider-Punk** | Quality | Accessibility & review | `--agent-amber` | `/me/agents/spider-punk.webp` | `curve: 1.3`, `sine.inOut`, pace `0.8`, approach | Breaks the rules except the good ones: contrast ratios, keyboard paths, reduced motion and PR review. |
+   | **Spider-Man 2099** | Assets | Images & performance | `--agent-green` | `/me/agents/spider-man-2099.webp` | `straight`, `back.out(1.7)`, pace `1.7` | Ships future-proof assets: right dimensions, tight compression and lazy loading. Zero wasted bytes. |
 8. **Big Footer** (`.big-footer`).
 
 ---
@@ -357,7 +357,7 @@ Active only when `import.meta.env.PROD` and hostname is not `localhost` / `127.0
 | --- | --- |
 | `/fonts/` | `geist-latin-wght-normal.woff2`, `geist-latin-ext-wght-normal.woff2` |
 | `/objects/` | Active: `antigravity.webp`, `claude-code.webp`, `docker.webp`, `github.webp`, `gmail.webp`, `headphones.webp`, `keyboard.webp`, `linkedin.webp`, `spotify.webp`, `supabase.webp` (plus legacy/unused `bike.webp`, `crystal.svg`, `figma.webp`, `huggingface.webp`, `mac.webp`, `notion.webp`, `pen-dev.webp`, `prismic.webp`, `running.webp`, `strawberry.webp`, `vercel.webp`, `vscode.webp`, `webflow.webp`) |
-| `/me/` | `quentin.webp`, `quentin-chaos.webp`, `quentin-ei.webp`, `withings.webp`, `hetic.webp`, `pratt.webp`, `chiva-som.webp`, `synerghetic.webp`, `paris-arc.webp`, `paris-eiffel.webp`, `paris-baguette.webp` |
+| `/me/` | `quentin.webp`, `quentin-chaos.webp`, `quentin-ei.webp`, `kitehut.png`, `open-source.webp`, `freelance.webp`, `stratiq.webp`, `iei.webp`, `sathyabama.webp`, plus `/me/agents/` (`miles-morales.webp`, `spider-gwen.webp`, `peter-parker.webp`, `spider-man-india.webp`, `spider-man-noir.webp`, `spider-punk.webp`, `spider-man-2099.webp`) |
 | `/emoji/custom/` | `manifest.json`, `figma.svg`, `pixel-perfect.svg`, `ship-it.svg` |
 | `/work/kura/` | `nav.webp`, `icon.svg`, `card*.webp`, `kura-folio*.mp4`, `kura-folio*-poster.webp`, `vet-nurse.webp`, `a-product*.webp`, `a-timeline.webp`, `a-whatsapp.webp`, `a-inbox-day1*.webp`, `a-inbox-day5*.webp`, `a-protocol.webp`, `a-login*.webp` |
 | `/work/withings/` | `nav.webp`, `card*.webp`, `withings-card.mp4`, `cover*.webp`, `a-charts.webp`, `a-biomarker.webp`, `a-base.webp`, `a-cell.webp` |
@@ -373,6 +373,6 @@ Active only when `import.meta.env.PROD` and hostname is not `localhost` / `127.0
 
 - **Light mode default**: Unlike the live site's OS-color-scheme fallback, all 7 HTML files default to `light` unless the user explicitly toggles dark mode (`pf.theme.v1`).
 - **Client-side comments**: No backend `/api/comment` server is connected; comments persist locally in `localStorage` and sync across tabs via `BroadcastChannel`.
-- **About autonomous layout edits**: Roaming cursors, personality gaits, hover wave-hand greetings, `.ab-presence` follow stack, toolkit folder, and `Saruman` theme handoff are implemented; the About-page autonomous layout-rewriting jobs (`team-order`, `team-grid`, `upload` Mac↔Keyboard swap, `easing` panel) are intentionally omitted.
+- **About autonomous layout edits**: All 10 live editing jobs are implemented in `src/modules/about-jobs.ts` (roaming cursors, Spider-Verse personality gaits, hover wave-hand greetings, `.ab-presence` follow stack, toolkit folder swap, `team-grid`/`team-order`, `easing` panel, and `Spider-Man Noir` theme handoff).
 - **External dependencies in Kura**: `/work/kura/` references Google Fonts (`DM Sans`) and Adobe Typekit (`hnc7mor.css`), which fall back cleanly to `Geist Variable` offline or on unlisted domains.
 - **Reduced motion**: Every motion module checks `prefers-reduced-motion: reduce` and disables zoom transitions, card deals, parallax, gaze tracking, film autoplay, and AgentChaos while preserving readable content and navigation.

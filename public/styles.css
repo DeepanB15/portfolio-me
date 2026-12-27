@@ -50,3 +50,15 @@ svg:has(>.mo-root) {
     --mo-look-my: calc(var(--mo-look-seed-my,1.1)*(1 - var(--mo-track-hold)))
 }
 @font-face {
+
+/* Custom Spider-Verse agent avatars */
+.ab-cursor__name { max-width: 160px; }
+.cm-blob--img { object-fit: contain !important; scale: 1 !important; }
+.team__face .cm-blob--img { scale: 1.02 !important; background: #fff; border-radius: var(--r-round); padding: 2px; box-shadow: 0 0 0 1px var(--edge); }
+.ab-presence .ab-av .cm-blob--img,
+.ab-cursor .cm-blob--img,
+.cv-cursor--agent .cm-blob--img,
+.ab-presence-menu .cm-blob--img,
+.cm-pin .cm-blob--img,
+.cm-composer .cm-blob--img { background: #fff; padding: 1px; border-radius: var(--r-round); object-fit: contain !important; }
+.chaos-peek .cm-blob--img { background: transparent; width: 40px; height: 40px; object-fit: contain !important; }

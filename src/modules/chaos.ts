@@ -3,7 +3,7 @@ import { agentInfo, agentLook, applyGait, createBlobEl } from './blob';
 import { createCursors, initPointerTracker, pointerState, type FakeCursor } from './crew';
 import type Lenis from 'lenis';
 
-const CHAOS_AGENTS = ['Saruman', 'Dumbledore', 'Merlin', 'Jafar', 'Gandalf'];
+const CHAOS_AGENTS = ['Spider-Man Noir', 'Spider-Punk', 'Miles Morales', 'Spider-Man India', 'Peter Parker'];
 const CHAOS_AVATAR = '/me/quentin-chaos.webp';
 const OBJECT_FILES = [
   'antigravity.webp',
@@ -1397,7 +1397,7 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
       .call(() => {
         dialog.classList.add('is-sorry');
         dialog.replaceChildren(
-          createEl('span', { class: 'chaos-note__who', style: { '--c': saruman.color || 'var(--agent-slate)' } }, 'S'),
+          createEl('span', { class: 'chaos-note__who', style: { '--c': saruman.color || 'var(--agent-slate)' } }, 'N'),
           createEl('p', { class: 'chaos-dialog__title' }, 'Reverted. Sorry, we were overfitting.'),
         );
       })

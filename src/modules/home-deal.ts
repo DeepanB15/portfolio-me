@@ -4,7 +4,7 @@ import { cursorArrowSvg } from './crew';
 import { hideToast } from './comments';
 import type Lenis from 'lenis';
 
-const GANDALF = agentInfo('Gandalf') || { name: 'Gandalf', color: 'var(--agent-purple)' };
+const GANDALF = agentInfo('Peter Parker') || { name: 'Peter Parker', color: 'var(--agent-purple)' };
 
 let lastHomeWasWorks = false;
 

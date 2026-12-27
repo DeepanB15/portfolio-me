@@ -63,13 +63,13 @@ const MENTION_LIST = [
 ];
 
 const AGENT_REPLIES: Record<string, string[]> = {
-  Merlin: ['Copy noted — trimming the fluff.', 'Good eye! Word check queued.'],
-  Morgana: ['Checking hover states right now.', 'Component tweak noted!'],
-  Gandalf: ['A transition is never late.', 'Tuning the ease curve…'],
-  Jafar: ['Logged in the comments index.', 'Pinned safely!'],
-  Saruman: ['Checking against the token grid.', 'Spacing verified.'],
-  Dumbledore: ['Contrast looks sharp from here.', 'Noted for QA pass.'],
-  Panoramix: ['Compressing assets as we speak.', 'WebP optimization queued!'],
+  'Miles Morales': ['Copy noted — keeping it sharp.', 'Good eye! Word check queued.'],
+  'Spider-Gwen': ['Checking hover states on beat.', 'Component tweak noted!'],
+  'Peter Parker': ['Friendly neighborhood tweak incoming.', 'Tuning the ease curve…'],
+  'Spider-Man India': ['So easy! Synced to local storage.', 'Pinned safely!'],
+  'Spider-Man Noir': ['Checking against the token grid.', 'Spacing verified. Case closed.'],
+  'Spider-Punk': ['Contrast looks sharp. Ship it.', 'Noted for QA pass.'],
+  'Spider-Man 2099': ['It’s a canon event — optimizing.', 'WebP compression queued!'],
 };
 
 let commenting = false;
@@ -228,7 +228,7 @@ function closeComposer(): void {
 
 function renderRichText(text: string): DocumentFragment {
   const frag = document.createDocumentFragment();
-  const re = /(@[A-Za-z][A-Za-z0-9_]*|:[a-z0-9-]+:)/g;
+  const re = /(@(?:Miles Morales|Spider-Gwen|Peter Parker|Spider-Man India|Spider-Man Noir|Spider-Punk|Spider-Man 2099|Deepan|[A-Za-z][A-Za-z0-9_-]*)|:[a-z0-9-]+:)/gi;
   let last = 0;
   for (const m of text.matchAll(re)) {
     const idx = m.index ?? 0;
@@ -505,7 +505,7 @@ function openComposer(clientX: number, clientY: number): void {
     required: true,
     maxlength: String(COMMENTS_CFG.maxLength),
     rows: '3',
-    placeholder: 'Leave a note… try @Gandalf or 😀',
+    placeholder: 'Leave a note… try @Peter Parker or 😀',
     style: { width: '100%', background: 'var(--ui-dark-2)', color: 'var(--on-dark)', border: '0', borderRadius: '8px', padding: '8px 10px', font: 'inherit', fontSize: '13px', resize: 'vertical', outline: 'none' },
   });
 
@@ -569,7 +569,7 @@ function openComposer(clientX: number, clientY: number): void {
   textarea.addEventListener('input', () => {
     const len = textarea.value.length;
     counter.textContent = len >= COMMENTS_CFG.counterFrom ? `${len}/${COMMENTS_CFG.maxLength}` : 'Saved locally';
-    const match = textarea.value.slice(0, textarea.selectionStart).match(/@([a-zA-Z]*)$/);
+    const match = textarea.value.slice(0, textarea.selectionStart).match(/@([a-zA-Z0-9 -]*)$/);
     if (!match) {
       mentionBox.style.display = 'none';
       return;
@@ -589,7 +589,7 @@ function openComposer(clientX: number, clientY: number): void {
             style: { width: '100%', display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: '0', color: 'var(--on-dark)', padding: '5px 8px', borderRadius: '6px', cursor: 'pointer', textAlign: 'left', fontSize: '12px' },
             onClick: () => {
               const pos = textarea.selectionStart;
-              const before = textarea.value.slice(0, pos).replace(/@([a-zA-Z]*)$/, `@${p.name} `);
+              const before = textarea.value.slice(0, pos).replace(/@([a-zA-Z0-9 -]*)$/, `@${p.name} `);
               textarea.value = before + textarea.value.slice(pos);
               mentionBox.style.display = 'none';
               textarea.focus();
