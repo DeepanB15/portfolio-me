@@ -161,10 +161,10 @@ Every HTML file shares the same `<body data-barba="wrapper">` shell:
 #### Section 1: Hero (`.hero`, `data-comment-anchor="home-hero"`)
 - **Floating 3D objects** (`.hero__objects`, draggable with inertia & physics):
   1. `keyboard.webp` (`--x: 10%`, `--y: 10%`, `--w: 150px`, `data-depth="0.6"`)
-  2. `figma.webp` (`--x: 55%`, `--y: 5%`, `--w: 104px`, `data-depth="0.9"`)
-  3. `strawberry.webp` (`--x: 77%`, `--y: 26%`, `--w: 130px`, `data-depth="0.5"`)
+  2. `antigravity.webp` (`--x: 55%`, `--y: 5%`, `--w: 104px`, `data-depth="0.9"`)
+  3. `spotify.webp` (`--x: 77%`, `--y: 26%`, `--w: 130px`, `data-depth="0.5"`)
   4. `claude-code.webp` (`--x: 15%`, `--y: 64%`, `--w: 140px`, `data-depth="0.8"`)
-  5. `bike.webp` (`--x: 71%`, `--y: 70%`, `--w: 190px`, `data-depth="0.7"`)
+  5. `headphones.webp` (`--x: 71%`, `--y: 70%`, `--w: 190px`, `data-depth="0.7"`)
 - **Centered content** (`.hero__inner`):
   - Circular avatar `/me/quentin.webp` (`72×72`, `fetchpriority="high"`, `alt="Deepan"`).
   - Intro heading: `I’m` + Figma component-selected `<h1>` **`Deepan`** (purple bounding box + 4 corner handles `.sel__c`, `data-comment-anchor="home-name"`).
@@ -217,7 +217,7 @@ Plus persistent top-right **`.ab-presence`** avatar stack (Deepan + 4 visible ag
    - Figma presence card (`.now__card.paris__card`): Deepan avatar with online dot, status **`Home`** / `Chennai, India`, live `Asia/Kolkata` clock (`[data-now-clock]`, 24-hour format with `IST`).
    - Location: `Based in Chennai, India` + live Open-Meteo weather (`[data-weather]`, fallback `⛅ 29°C · Partly sunny`).
 3. **My toolkit** (`.about__toolkit`, `data-comment-anchor="about-toolkit"`):
-   - Interactive folder (`Toolkit`, `7 items`) fanning out 7 3D objects on hover/focus/tap: `Figma`, `Claude Code`, `Notion`, `pen.dev`, `Supabase`, `Vercel`, `Mac` (carries `data-agent-swap="/objects/keyboard.webp"` metadata).
+   - Interactive folder (`Toolkit`, `6 items`) fanning out 6 3D objects on hover/focus/tap: `Docker`, `Claude Code`, `GitHub`, `Supabase`, `LinkedIn`, `Gmail` (carries `data-agent-swap="/objects/keyboard.webp"` metadata).
 4. **Experience** (`.about__xp`, `data-comment-anchor="about-experience"`):
    | Organization | Period | Role | Summary |
    | --- | --- | --- | --- |
@@ -356,7 +356,7 @@ Active only when `import.meta.env.PROD` and hostname is not `localhost` / `127.0
 | Directory | Contents |
 | --- | --- |
 | `/fonts/` | `geist-latin-wght-normal.woff2`, `geist-latin-ext-wght-normal.woff2` |
-| `/objects/` | `bike.webp`, `claude-code.webp`, `crystal.svg`, `figma.webp`, `keyboard.webp`, `mac.webp`, `notion.webp`, `pen-dev.webp`, `prismic.webp`, `running.webp`, `strawberry.webp`, `supabase.webp`, `vercel.webp`, `webflow.webp` |
+| `/objects/` | Active: `antigravity.webp`, `claude-code.webp`, `docker.webp`, `github.webp`, `gmail.webp`, `headphones.webp`, `keyboard.webp`, `linkedin.webp`, `spotify.webp`, `supabase.webp` (plus legacy/unused `bike.webp`, `crystal.svg`, `figma.webp`, `huggingface.webp`, `mac.webp`, `notion.webp`, `pen-dev.webp`, `prismic.webp`, `running.webp`, `strawberry.webp`, `vercel.webp`, `vscode.webp`, `webflow.webp`) |
 | `/me/` | `quentin.webp`, `quentin-chaos.webp`, `quentin-ei.webp`, `withings.webp`, `hetic.webp`, `pratt.webp`, `chiva-som.webp`, `synerghetic.webp`, `paris-arc.webp`, `paris-eiffel.webp`, `paris-baguette.webp` |
 | `/emoji/custom/` | `manifest.json`, `figma.svg`, `pixel-perfect.svg`, `ship-it.svg` |
 | `/work/kura/` | `nav.webp`, `icon.svg`, `card*.webp`, `kura-folio*.mp4`, `kura-folio*-poster.webp`, `vet-nurse.webp`, `a-product*.webp`, `a-timeline.webp`, `a-whatsapp.webp`, `a-inbox-day1*.webp`, `a-inbox-day5*.webp`, `a-protocol.webp`, `a-login*.webp` |

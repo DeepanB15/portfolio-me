@@ -6,18 +6,16 @@ import type Lenis from 'lenis';
 const CHAOS_AGENTS = ['Saruman', 'Dumbledore', 'Merlin', 'Jafar', 'Gandalf'];
 const CHAOS_AVATAR = '/me/quentin-chaos.webp';
 const OBJECT_FILES = [
-  'bike.webp',
+  'antigravity.webp',
   'claude-code.webp',
-  'figma.webp',
+  'docker.webp',
+  'github.webp',
+  'gmail.webp',
+  'headphones.webp',
   'keyboard.webp',
-  'mac.webp',
-  'notion.webp',
-  'pen-dev.webp',
-  'prismic.webp',
-  'running.webp',
-  'strawberry.webp',
+  'linkedin.webp',
+  'spotify.webp',
   'supabase.webp',
-  'vercel.webp',
 ];
 
 type ChaosCursor = FakeCursor & {
