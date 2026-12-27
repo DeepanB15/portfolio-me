@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Ask questions about a codebase and get answers backed by the source, running locally." />
+<link rel="canonical" href="https://quentinbrivet.fr/work/kitehut/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Deepan" />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:title" content="KiteHut — Local-first code intelligence — Deepan" />
+<meta property="og:description" content="Ask questions about a codebase and get answers backed by the source, running locally." />
+<meta property="og:url" content="https://quentinbrivet.fr/work/kitehut/" />
+<meta property="og:image" content="https://quentinbrivet.fr/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="KiteHut local-first code intelligence engine" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="KiteHut — Local-first code intelligence — Deepan" />
+<meta name="twitter:description" content="Ask questions about a codebase and get answers backed by the source, running locally." />
+<meta name="twitter:image" content="https://quentinbrivet.fr/og.png" /><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+<script>/* theme before first paint: saved choice, else light */try{var t=localStorage.getItem('pf.theme.v1');document.documentElement.dataset.theme=t==='dark'?'dark':'light';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=document.documentElement.dataset.theme==='dark'?'#0e0e10':'#ffffff'})}catch(e){}
+document.documentElement.classList.add('is-pending');
+try{if(location.pathname==='/'&&!sessionStorage.getItem('pf.loader.v1')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-booting')}catch(e){}</script>
+<style>html.is-booting{background:#e5e5e5}html.is-booting[data-theme=dark]{background:#1e1e1e}html.is-booting body{background:0 0}html.is-booting body>:not(#canvas-transition){visibility:hidden;animation:0s 5s forwards pf-boot}html.is-pending body>:not(#canvas-transition){visibility:hidden;animation:0s 4s forwards pf-boot}@keyframes pf-boot{to{visibility:visible}}</style>
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<title>KiteHut — Local-first code intelligence — Deepan</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://quentinbrivet.fr/#quentin","name":"Deepan","url":"https://quentinbrivet.fr/","image":"https://quentinbrivet.fr/me/quentin.webp","jobTitle":"AI Engineer and freelancer","email":"mailto:deepan.b.150706@gmail.com","address":{"@type":"PostalAddress","addressCountry":"IN"},"knowsAbout":["AI engineering","AI agents","Intelligent systems","Software engineering","Product design"],"sameAs":["https://github.com/DeepanB15","https://www.linkedin.com/in/deepanb","https://x.com/Deepannn15"]},{"@type":"WebSite","@id":"https://quentinbrivet.fr/#website","url":"https://quentinbrivet.fr/","name":"Deepan","inLanguage":"en","publisher":{"@id":"https://quentinbrivet.fr/#quentin"}},{"@type":"CreativeWork","@id":"https://quentinbrivet.fr/work/kitehut/#page","url":"https://quentinbrivet.fr/work/kitehut/","name":"KiteHut","description":"Ask questions about a codebase and get answers backed by the source, running locally.","inLanguage":"en","isPartOf":{"@id":"https://quentinbrivet.fr/#website"},"headline":"Ask questions about a codebase and get answers backed by the source, running locally.","author":{"@id":"https://quentinbrivet.fr/#quentin"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quentinbrivet.fr/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://quentinbrivet.fr/work/"},{"@type":"ListItem","position":3,"name":"KiteHut","item":"https://quentinbrivet.fr/work/kitehut/"}]}]}</script>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body data-barba="wrapper">
+<a class="skip" href="#main" data-no-barba>Skip to content</a>
+<div class="dock ui-panel">
+  <nav class="site-nav pill-nav" aria-label="Main navigation">
+    <span class="pill-nav__ink" aria-hidden="true"></span>
+    <a href="/" data-nav="home">Home</a>
+    <a href="/work/" data-nav="work" aria-current="page">Works</a>
+    <a href="/about/" data-nav="about">About</a>
+  </nav>
+  <nav class="dock-case" aria-label="Case study" hidden>
+    <a class="dock-case__btn dock-case__btn--icon" href="/#works" aria-label="All works" title="All works"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></a>
+    <button class="dock-case__btn dock-case__project" type="button" aria-expanded="false" aria-controls="dock-cases"><i class="dock-case__sq" aria-hidden="true"></i><span class="dock-case__title"></span><svg class="dock-case__chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+    <ul class="dock-case__menu ui-panel" id="dock-cases" hidden></ul>
+  </nav>
+  <span class="dock__sep" aria-hidden="true"></span>
+  <div id="toolbar"></div>
+</div>
+
+<main id="main" tabindex="-1" data-barba="container" data-barba-namespace="project" data-title="KiteHut" data-seo-title="KiteHut — Local-first code intelligence — Deepan" class="page page--case" data-description="Ask questions about a codebase and get answers backed by the source, running locally.">
+  <div class="case p-kura">
+  <a class="case-close" href="/" aria-label="Close the case study, back to the home (Escape)" data-tip="Back to home">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </a>
+
+  <header class="case-hero" data-comment-anchor="case-hero">
+    <div class="case-hero__head">
+      <p class="case-hero__tag"><span class="sel-bar"><span class="sel-bar__btn"><img class="sel-bar__logo" src="/me/kitehut.png" alt="" width="18" height="18" /><span>KiteHut</span></span></span></p>
+      <h1 class="case-hero__title" tabindex="-1">Ask questions about a codebase and get answers backed by the source, running locally.</h1>
+    </div>
+    <p class="case-hero__lede" data-comment-anchor="case-lede">A local-first code intelligence engine that builds a code graph, assembles token-budgeted context and verifies claims against hashed source spans — with no network, API key or LLM required for core analysis.</p>
+    <dl class="case-facts">
+      <div><dt>Status</dt><dd>Building · v0.2.0 RC</dd></div>
+      <div><dt>Role</dt><dd>Creator &amp; AI Engineer</dd></div>
+      <div><dt>Mode</dt><dd>Local-first · Offline</dd></div>
+      <div><dt>Source</dt><dd><a href="https://github.com/DeepanB15/kiteHut" target="_blank" rel="noopener" data-no-barba>github.com/DeepanB15/kiteHut</a></dd></div>
+    </dl>
+  </header>
+
+  <figure class="case-cover case-asset--swap" data-comment-anchor="case-cover" style="--cover-desk:2480 / 1396; --cover-phone:1616 / 1548">
+    <div class="case-asset__frame case-asset__desk"><img src="/work/kitehut/cover.webp" alt="KiteHut local-first code intelligence engine: Python code graph parsed with Tree-sitter and NetworkX, claim verification against hashed source spans, and read-only MCP tools." width="2480" height="1396" decoding="async" fetchpriority="high" /></div>
+    <div class="case-asset__frame case-asset__phone"><img src="/work/kitehut/cover-mobile.webp" alt="KiteHut code graph and hashed source span claim verification preview." width="1616" height="1548" decoding="async" fetchpriority="high" /></div>
+  </figure>
+
+  <article class="case-body">
+    <section class="case-section" aria-labelledby="case-summary-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-summary">
+        <span class="case-chapter__eyebrow">Summary</span>
+        <h2 class="case-chapter__title" id="case-summary-title">Source-grounded codebase answers, running completely locally</h2>
+      </header>
+      <p>KiteHut lets developers ask questions about a codebase and receive answers backed directly by verifiable source spans, running on their own machine without sending code off-box.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="case-problem-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-problem">
+        <span class="case-chapter__eyebrow">Problem</span>
+        <h2 class="case-chapter__title" id="case-problem-title">AI explanations of code are hard to trust without context and proof</h2>
+      </header>
+      <p>AI explanations of code are hard to trust without the right context and proof. Naive snippet retrieval misses call paths and imports, and unverified answers can hallucinate behavior that no longer matches the current source.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="case-solution-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-solution">
+        <span class="case-chapter__eyebrow">Solution</span>
+        <h2 class="case-chapter__title" id="case-solution-title">A local-first code graph with hashed source-span verification</h2>
+      </header>
+      <p>KiteHut builds a structured code graph, assembles token-budgeted context for downstream reasoning, and verifies claims against hashed source spans so every claim stays anchored to the exact code it cites.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="case-how-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-how">
+        <span class="case-chapter__eyebrow">How it works</span>
+        <h2 class="case-chapter__title" id="case-how-title">Deterministic local analysis before any model gets involved</h2>
+      </header>
+      <p><b>Python code graph.</b> Maps files, symbols, imports and calls into a navigable structural graph of the repository.</p>
+      <p><b>Markdown knowledge &amp; offline HTML graph.</b> Pairs code structure with Markdown project documentation and exports a self-contained offline HTML graph.</p>
+      <p><b>Stale detection &amp; hashed spans.</b> Checks claims against hashed source spans and flags references when underlying code changes.</p>
+      <p><b>Read-only MCP tools.</b> Exposes safe, read-only Model Context Protocol tools for AI coding assistants. Core analysis requires no network, API key or LLM.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="case-stack-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-stack">
+        <span class="case-chapter__eyebrow">Stack</span>
+        <h2 class="case-chapter__title" id="case-stack-title">Built with Python graph and parsing tooling</h2>
+      </header>
+      <ul class="case-ledger">
+        <li><b>Core</b><span>Python, FastAPI</span></li>
+        <li><b>Parsing</b><span>Tree-sitter, NetworkX</span></li>
+        <li><b>Integration</b><span>Read-only MCP tools</span></li>
+        <li><b>Note</b><span>Stack confirmation against the current repository version is pending.</span></li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="case-status-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-status">
+        <span class="case-chapter__eyebrow">Status &amp; links</span>
+        <h2 class="case-chapter__title" id="case-status-title">v0.2.0 release candidate</h2>
+      </header>
+      <ul class="case-ledger">
+        <li><b>Status</b><span>Building — v0.2.0 release candidate. Note: the README still lists v0.1.0 and Python only, so it is queued for update.</span></li>
+        <li><b>Repository</b><span><a href="https://github.com/DeepanB15/kiteHut" target="_blank" rel="noopener" data-no-barba>github.com/DeepanB15/kiteHut</a></span></li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="case-results-title">
+      <div class="case-text case-text--lead">
+      <header class="case-chapter" data-comment-anchor="case-results">
+        <span class="case-chapter__eyebrow">Results</span>
+        <h2 class="case-chapter__title" id="case-results-title">Benchmarks in progress</h2>
+      </header>
+      <ul class="case-ledger">
+        <li><b>Pending</b><span>Indexed repo size benchmarks, retrieval accuracy and response time measurements will be added once evaluated.</span></li>
+      </ul>
+      </div>
+    </section>
+  </article>
+
+  <nav class="case-next-wrap" aria-label="Next case study" data-comment-anchor="case-next">
+    <p class="case-next-wrap__label">Next case study</p>
+    <a class="work case-next p-withings" href="/work/tratepra/">
+      <span class="work__media case-next__media"><picture><source media="(max-width: 1024px)" srcset="/work/tratepra/card-mobile.webp" width="716" height="732" /><img src="/work/tratepra/card.webp" alt="Tratepra multi-source micro-trend discovery dashboard preview" width="1214" height="754" loading="lazy" decoding="async" /></picture></span>
+      <span class="work__meta"><b>Tratepra</b><em>Building</em><span class="work__role">Multi-source · RAG · BERTopic</span></span>
+    </a>
+  </nav>
+  </div>
+</main>
+<button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode (D)" title="Theme — D">
+  <span class="theme-btn__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></span>
+  <span class="theme-btn__label">Light</span>
+</button>
+<div id="comment-layer" aria-label="Comments"></div>
+<div id="canvas-transition" aria-hidden="true"></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+</body>
+</html>

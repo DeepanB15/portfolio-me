@@ -3,9 +3,10 @@ import { agentLook, applyGait, createBlobEl } from './blob';
 import { attachGaze, type GazeHandle } from './gaze';
 import { cursorArrowSvg, initPointerTracker } from './crew';
 import { registerThemeHandoff } from './theme';
+import { createAboutJobs, type AboutJobsController, type JobCursor } from './about-jobs';
 
 const WEATHER_URL =
-  'https://api.open-meteo.com/v1/forecast?latitude=48.8566&longitude=2.3522&timezone=Europe%2FParis&current=temperature_2m,weather_code,is_day';
+  'https://api.open-meteo.com/v1/forecast?latitude=13.0827&longitude=80.2707&timezone=Asia%2FKolkata&current=temperature_2m,weather_code,is_day';
 
 const WEATHER_TABLE: Array<[number[], string, string, string]> = [
   [[0], 'Clear', '☀️', '🌙'],
@@ -23,16 +24,17 @@ function weatherLabel(code: number, isDay: boolean): { icon: string; label: stri
   return { label: row[1], icon: isDay ? row[2] : row[3] };
 }
 
-function formatParisTime(): string {
+function formatChennaiTime(): string {
   try {
-    return new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Paris',
+    const t = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata',
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,
     }).format(new Date());
+    return `${t} IST`;
   } catch {
-    return '--:--';
+    return '--:-- IST';
   }
 }
 
@@ -60,10 +62,15 @@ interface RoamingAgent {
   m: TeamMember;
   el: HTMLDivElement;
   p: { x: number; y: number };
+  press: number;
+  alpha: number;
+  sel: HTMLDivElement | null;
+  selTarget: HTMLElement | null;
   chat: HTMLDivElement | null;
   chatTl: gsap.core.Timeline | null;
   job: gsap.core.Timeline | gsap.core.Tween | null;
   waving: boolean;
+  working: boolean;
   borrowed: boolean;
 }
 
@@ -140,18 +147,18 @@ export function initAbout(container: HTMLElement): () => void {
     });
   });
 
-  // Live Paris clock
+  // Live Chennai (IST) clock
   const clockEl = about.querySelector<HTMLElement>('[data-now-clock]');
   if (clockEl) {
     const updateClock = () => {
-      clockEl.textContent = formatParisTime();
+      clockEl.textContent = formatChennaiTime();
     };
     updateClock();
     const timer = window.setInterval(updateClock, 15000);
     cleanups.push(() => clearInterval(timer));
   }
 
-  // Live Paris weather with accurate is_day sun/moon icon
+  // Live Chennai weather with accurate is_day sun/moon icon (falls back to 29°C · Partly sunny)
   const paris = about.querySelector<HTMLElement>('[data-paris]');
   if (paris) {
     const weatherEl = paris.querySelector<HTMLElement>('[data-weather]');
@@ -166,7 +173,7 @@ export function initAbout(container: HTMLElement): () => void {
           const icon = weatherEl?.querySelector<HTMLElement>('[data-icon]');
           const now = weatherEl?.querySelector<HTMLElement>('[data-now]');
           if (icon) icon.textContent = w.icon;
-          if (now) now.textContent = `${Math.round(cur.temperature_2m)}° · ${w.label}`;
+          if (now) now.textContent = `${Math.round(cur.temperature_2m)}°C · ${w.label}`;
           if (weatherEl) weatherEl.hidden = false;
         })
         .catch(() => {});
@@ -254,7 +261,7 @@ export function initAbout(container: HTMLElement): () => void {
         'span',
         {},
         createBlobEl(m.name, { look: agentLook(m.name) }),
-        createEl('span', { class: 'ab-cursor__name' }, m.name),
+        createEl('em', { class: 'ab-cursor__name' }, m.name),
       );
       el.append(badge);
       layer.append(el);
@@ -262,10 +269,24 @@ export function initAbout(container: HTMLElement): () => void {
         x: innerWidth * (0.15 + ((idx * 0.23) % 0.7)),
         y: 260 + idx * 180,
       };
-      const r: RoamingAgent = { m, el, p: startPt, chat: null, chatTl: null, job: null, waving: false, borrowed: false };
+      const r: RoamingAgent = {
+        m,
+        el,
+        p: startPt,
+        press: 1,
+        alpha: 1,
+        sel: null,
+        selTarget: null,
+        chat: null,
+        chatTl: null,
+        job: null,
+        waving: false,
+        working: false,
+        borrowed: false,
+      };
 
       const onHover = () => {
-        if (r.waving || r.borrowed) return;
+        if (r.waving || r.borrowed || r.working) return;
         r.waving = true;
         r.el.classList.add('is-waving');
         const oldSvg = r.el.querySelector(':scope > svg');
@@ -291,11 +312,45 @@ export function initAbout(container: HTMLElement): () => void {
 
     const render = () => {
       roamers.forEach((r) => {
-        r.el.style.transform = `translate3d(${r.p.x}px, ${r.p.y}px, 0)`;
-        r.el.style.opacity = r.borrowed ? '0' : '1';
+        const op = r.borrowed ? 0 : r.alpha;
+        r.el.style.transform = `translate3d(${r.p.x}px, ${r.p.y}px, 0) scale(${r.press})`;
+        r.el.style.opacity = String(op);
+        r.el.style.visibility = op > 0.01 ? 'visible' : 'hidden';
+        if (r.sel && r.selTarget?.isConnected) {
+          const b = docBox(r.selTarget);
+          r.sel.style.translate = `${Math.round(b.left - 4)}px ${Math.round(b.top - 4)}px`;
+          r.sel.style.width = `${Math.round(b.width + 8)}px`;
+          r.sel.style.height = `${Math.round(b.height + 8)}px`;
+        }
       });
     };
     gsap.ticker.add(render);
+
+    const deselectAgent = (r: RoamingAgent) => {
+      r.sel?.remove();
+      r.sel = null;
+      r.selTarget = null;
+    };
+
+    const selectAgent = (r: RoamingAgent, target: HTMLElement, label?: string) => {
+      deselectAgent(r);
+      const sel = createEl(
+        'div',
+        { class: 'chaos-sel', style: { '--c': r.m.color } },
+        createEl('span', {}, label || r.m.name),
+        ...(['tl', 'tr', 'bl', 'br'] as const).map((pos) => createEl('i', { class: `chaos-sel__h chaos-sel__h--${pos}` })),
+      );
+      sel.style.left = '0';
+      sel.style.top = '0';
+      r.sel = sel;
+      r.selTarget = target;
+      const b = docBox(target);
+      sel.style.translate = `${Math.round(b.left - 4)}px ${Math.round(b.top - 4)}px`;
+      sel.style.width = `${Math.round(b.width + 8)}px`;
+      sel.style.height = `${Math.round(b.height + 8)}px`;
+      layer.append(sel);
+      gsap.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.14 });
+    };
 
     const say = (r: RoamingAgent, text: string, hold = 1.6) => {
       r.chatTl?.kill();
@@ -517,8 +572,8 @@ export function initAbout(container: HTMLElement): () => void {
     let alive = true;
     const roam = (r: RoamingAgent) => {
       if (!alive) return;
-      if (r.borrowed || r.waving) {
-        gsap.delayedCall(0.6, () => roam(r));
+      if (r.borrowed || r.working || r.waving) {
+        gsap.delayedCall(0.7, () => roam(r));
         return;
       }
       const target = targets.length ? gsap.utils.random(targets) : about;
@@ -540,11 +595,110 @@ export function initAbout(container: HTMLElement): () => void {
     };
     roamers.forEach((r, idx) => gsap.delayedCall(0.35 * idx, () => roam(r)));
 
+    // Live working-agent jobs (Figma panels, Auto Layout Flip, bezier editor, token swap, etc.)
+    const jobCursorMap = new Map<JobCursor, RoamingAgent>();
+    const toJobCursor = (r: RoamingAgent): JobCursor => {
+      const proxy: JobCursor = {
+        name: r.m.name,
+        color: r.m.color,
+        el: r.el,
+        p: r.p,
+        get press() { return r.press; },
+        set press(v) { r.press = v; },
+        get alpha() { return r.alpha; },
+        set alpha(v) { r.alpha = v; },
+        get sel() { return r.sel; },
+      };
+      jobCursorMap.set(proxy, r);
+      return proxy;
+    };
+
+    const jobsCtrl: AboutJobsController = createAboutJobs(about, {
+      layer,
+      borrow(name) {
+        const r = roamers.find((x) => x.m.name === name);
+        if (!r || r.borrowed || r.working || r.waving) return null;
+        r.job?.kill();
+        r.job = null;
+        r.working = true;
+        r.alpha = 1;
+        return toJobCursor(r);
+      },
+      release(jc) {
+        const r = jobCursorMap.get(jc);
+        if (!r) return;
+        deselectAgent(r);
+        r.press = 1;
+        r.working = false;
+        jobCursorMap.delete(jc);
+        roam(r);
+      },
+      select(jc, target, label) {
+        const r = jobCursorMap.get(jc);
+        if (r) selectAgent(r, target, label);
+      },
+      deselect(jc) {
+        const r = jobCursorMap.get(jc);
+        if (r) deselectAgent(r);
+      },
+      glide(tl, jc, to, opts = {}) {
+        const r = jobCursorMap.get(jc);
+        if (!r) return;
+        const from = opts.from ?? { x: r.p.x, y: r.p.y };
+        const dist = Math.hypot(to.x - from.x, to.y - from.y);
+        const dur = gsap.utils.clamp(0.35, 1.35, dist / (380 * (opts.speed ?? 1)));
+        tl.to(r.p, applyGait(r.m.name, { x: to.x, y: to.y, duration: dur, ease: 'power2.inOut' }, { from }));
+      },
+      say(jc, text, hold = 2.6) {
+        const r = jobCursorMap.get(jc);
+        if (r) say(r, text, hold);
+      },
+      unsay(jc) {
+        const r = jobCursorMap.get(jc);
+        if (!r) return;
+        r.chatTl?.kill();
+        r.chatTl = null;
+        r.chat?.remove();
+        r.chat = null;
+      },
+      following: () => followTarget?.m.name ?? null,
+      isBusy: () => document.documentElement.classList.contains('is-commenting'),
+    });
+
+    // Click any agent card in Team to trigger their live job right away
+    agents.forEach((m) => {
+      const onCardClick = () => {
+        if (document.documentElement.classList.contains('is-commenting')) return;
+        jobsCtrl.perform(m.name);
+      };
+      m.row.style.cursor = 'pointer';
+      m.row.addEventListener('click', onCardClick);
+      cleanups.push(() => {
+        m.row.style.cursor = '';
+        m.row.removeEventListener('click', onCardClick);
+      });
+    });
+
+    // Check / yield working agent jobs on scroll
+    let scrollSettleTimer = 0;
+    const onScrollJobs = () => {
+      jobsCtrl.scrolled();
+      clearTimeout(scrollSettleTimer);
+      scrollSettleTimer = window.setTimeout(() => jobsCtrl.check(), 350);
+    };
+    addEventListener('scroll', onScrollJobs, { passive: true });
+    cleanups.push(() => {
+      clearTimeout(scrollSettleTimer);
+      removeEventListener('scroll', onScrollJobs);
+      jobsCtrl.destroy();
+    });
+
     // Saruman theme handoff hook
     const saruman = roamers.find((r) => r.m.name === 'Saruman');
     if (saruman) {
       const unregister = registerThemeHandoff({
         fetch(btn) {
+          jobsCtrl.yield('Saruman');
           saruman.job?.kill();
           saruman.borrowed = true;
           const br = btn.getBoundingClientRect();
@@ -577,6 +731,7 @@ export function initAbout(container: HTMLElement): () => void {
     cleanups.push(() => {
       alive = false;
       roamers.forEach((r) => {
+        deselectAgent(r);
         r.job?.kill();
         r.chatTl?.kill();
         r.chat?.remove();

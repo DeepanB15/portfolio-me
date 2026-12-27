@@ -42,8 +42,6 @@ Complete reference for the portfolio in `c:\Users\Deepan B\Desktop\portfolio`, d
 | `/work/withings/` | [work/withings/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/withings/index.html) | `project-withings` | `cases` | `(1, 0)` | `Withings Design System, AI-ready — Deepan` |
 | `/work/cgl/` | [work/cgl/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/cgl/index.html) | `project-cgl` | `cases` | `(2, 0)` | `CGL 94 et 77, tenants’ association website — Deepan` |
 | `/work/neomind/` | [work/neomind/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/neomind/index.html) | `project-neomind` | `cases` | `(3, 0)` | `Neomind Advisory, website & rebrand — Deepan` |
-| *(unreleased)* | — | `project-neurora` | `cases` | `(4, 0)` | `Neurora` (Coming soon) |
-| *(unreleased)* | — | `project-gentour` | `cases` | `(5, 0)` | `Gentour` (Coming soon) |
 
 ### Source Modules (`src/`)
 | File | Responsibility |
@@ -176,7 +174,7 @@ Every HTML file shares the same `<body data-barba="wrapper">` shell:
     - `AI Engineer and freelancer, based in India.`
     - `Building intelligent systems, AI agents & software.`
   - Two glossy CTAs (`.hero__cta`):
-    - Light pill: `Get in touch` (`mailto:hello@quentinbrivet.fr`, `data-no-barba`)
+    - Light pill: `Get in touch` (`mailto:deepan.b.150706@gmail.com`, `data-no-barba`)
     - Blue pill: `Works` (`#works` — triggers Gandalf card deal)
   - Hint line: `Press [C]` (desktop) / `Tap [comment icon]` (touch) `to leave me a comment anywhere`.
 
@@ -185,20 +183,17 @@ Hidden while `/` is locked in `.is-hero`, then dealt into a 2-column grid (1-col
 
 | # | Project | Class | Link | Year / Status | Role | Hover Film (`data-film`) | Card Images (Desk / Mobile) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **Kura** | `.p-kura` | `/work/kura/` | `2026` | `Product · Brand · Development` | `kura-folio-card.mp4` | `card.webp` / `card-mobile.webp` |
-| 2 | **Withings Design System** | `.p-withings` | `/work/withings/` | `2026` | `Design Ops` | `withings-card.mp4` (`data-film-once`) | `card.webp` / `card-mobile.webp` |
-| 3 | **CGL 94 et 77** | `.p-cgl` | `/work/cgl/` | `2026` | `Web · Brand` | `cgl-card.mp4` | `card.webp` / `card-mobile.webp` |
-| 4 | **Neomind Advisory** | `.p-neomind` | `/work/neomind/` | `2025` | `Web · Brand` | `neomind-card.mp4` | `card.webp` / `card-mobile.webp` |
-| 5 | **Neurora** | `.p-neurora` | `aria-disabled="true"` | `Coming soon` | `Web · Brand` | — | `card.webp` / `card-mobile.webp` |
-| 6 | **Gentour** | `.p-gentour` | `aria-disabled="true"` | `Coming soon` | `Product · Brand` | — | `card.webp` / `card-mobile.webp` |
+| 1 | **KiteHut** | `.p-kura` | `/work/kitehut/` | `Building` | `Local-first · Code Graph · MCP` | — | `card.webp` / `card-mobile.webp` |
+| 2 | **Tratepra** | `.p-withings` | `/work/tratepra/` | `Building` | `Multi-source · RAG · BERTopic` | — | `card.webp` / `card-mobile.webp` |
+| 3 | **LeadPilotAI** | `.p-cgl` | `/work/leadpilotai/` | `Live` | `Next.js · FastAPI · Supabase` | — | `card.webp` / `card-mobile.webp` |
+| 4 | **Engine Vision** | `.p-neomind` | `/work/engine-vision/` | `Live` | `YOLOv8 · OpenCV · Flask` | — | `card.webp` / `card-mobile.webp` |
 
 #### Section 3: Big Footer (`.big-footer`, `data-comment-anchor="footer"`) — reused on `/`, `/work/`, `/about/`
 - **Component frame** (`.big-footer__frame`): diamond SVG icon + `Frame 12847` label above full-width fitted wordmark **`Deepan`** (dynamically sized via `--fit`).
 - **Social icon buttons** (`.socials`, `.glossy-icon`):
-  - WhatsApp: `https://wa.me/33660053107`
-  - Instagram: `https://www.instagram.com/madebyqwentin/`
-  - LinkedIn: `https://www.linkedin.com/in/quentin-brivet-ab34581b8`
-  - X: `https://x.com/` (placeholder until profile URL is provided)
+  - GitHub: `https://github.com/DeepanB15`
+  - LinkedIn: `https://www.linkedin.com/in/deepanb`
+  - X: `https://x.com/Deepannn15`
 - **Legal & easter-egg button**: `© 2026` + `<button data-chaos>Let the agents work unsupervised</button>` (hover reveals 3 peeking OKLCH blobatars tracking pointer; click triggers full AgentChaos takeover on `/`, or jumps to `/` and runs it).
 
 ---
@@ -215,28 +210,25 @@ Hidden while `/` is locked in `.is-hero`, then dealt into a 2-column grid (1-col
 Plus persistent top-right **`.ab-presence`** avatar stack (Deepan + 4 visible agents + `+3` dropdown to follow any roaming agent with `.ab-follow` banner).
 
 1. **Intro** (`.about__intro`, `data-comment-anchor="about-intro"`):
-   - Avatar `/me/quentin.webp` (`40×40`), chip `<h1>About</h1>`, claim `Product Builder — Design & Code.` (em dash has tooltip `"Human double dash"`).
-   - 3 narrative paragraphs covering transition from designer to designer-engineer and AI-native workflows.
-   - Glossy email CTA: `hello@quentinbrivet.fr`.
+   - Avatar `/me/quentin.webp` (`40×40`), chip `<h1>About</h1>`, claim `AI Engineer — Build, Break & Ship.` (em dash has tooltip `"Human double dash"`).
+   - 3 lead paragraphs covering AI systems, developer tools, full-stack engineering, StratIQ, open source, KiteHut and Tratepra.
+   - Glossy email CTA: `deepan.b.150706@gmail.com`.
 2. **Now** (`.now`, `data-comment-anchor="about-now"`):
-   - Figma presence card (`.now__card.paris__card.is-away`): Deepan avatar with away dot, status **`Away`** / `Exploring Leonida` (GTA VI easter egg), live `Europe/Paris` clock (`[data-now-clock]`, 24-hour format).
-   - Location: `Based in Paris, France` + live Open-Meteo weather (`[data-weather]`, `temperature_2m`, `weather_code`, `is_day` sun/moon icons).
-   - Hover/tap pops 3 Paris objects out of the top-right corner: `paris-arc.webp`, `paris-eiffel.webp`, `paris-baguette.webp`.
+   - Figma presence card (`.now__card.paris__card`): Deepan avatar with online dot, status **`Home`** / `Chennai, India`, live `Asia/Kolkata` clock (`[data-now-clock]`, 24-hour format with `IST`).
+   - Location: `Based in Chennai, India` + live Open-Meteo weather (`[data-weather]`, fallback `⛅ 29°C · Partly sunny`).
 3. **My toolkit** (`.about__toolkit`, `data-comment-anchor="about-toolkit"`):
    - Interactive folder (`Toolkit`, `7 items`) fanning out 7 3D objects on hover/focus/tap: `Figma`, `Claude Code`, `Notion`, `pen.dev`, `Supabase`, `Vercel`, `Mac` (carries `data-agent-swap="/objects/keyboard.webp"` metadata).
 4. **Experience** (`.about__xp`, `data-comment-anchor="about-experience"`):
-   | Company | Years | Role | Summary |
+   | Organization | Period | Role | Summary |
    | --- | --- | --- | --- |
-   | **Withings** (`withings.webp`) | `2025–Now` | Product Designer | Designing new health features and looking after the design system, in Figma and Claude. |
-   | **Kura** (`work/kura/nav.webp`) | `2025–Now` | Co-founder | VetTech SaaS that automates post-op follow-up over WhatsApp. Product, design and code. |
-   | **Freelance (Deepan)** (`quentin-ei.webp`) | `2023–Now` | Product Builder — Design & Code | Identities, design systems, websites and apps. |
-   | **Chiva-Som, Bangkok** (`chiva-som.webp`) | `2025` | Digital Marketing Intern | Digital strategy, CRM and editorial content for a luxury wellness resort in Thailand. |
-   | **Synerg’hetic** (`synerghetic.webp`) | `2023–2025` | Project & Sales Lead | HETIC’s junior enterprise: sold and ran web projects, websites and SaaS products. |
+   | **Open Source** (`open-source.webp`) | `Nov–Dec 2026` | Open-Source Contributor | MCP integrations and developer-tool fixes across PipesHub AI, Vercel Streamdown and AgentRail. |
+   | **Freelance (Deepan B)** (`freelance.webp`) | `Sep–Nov 2026` | Full-Stack Developer | Full-stack apps, REST APIs and interfaces with React, Next.js, FastAPI and PostgreSQL, working directly with clients. |
+   | **StratIQ** (`stratiq.webp`) | `Mar–Jun 2026` | Co-Founder & AI Developer | Built LeadPilotAI, an AI-powered B2B research platform, plus an internal CRM and client websites. |
+   | **IEI Student Chapter** (`iei.webp`) | `Jul 2025–Aug 2026` | Vice President | Ran 8+ AI and technical workshops and seminars for a community of 100+ members. |
 5. **Education** (`.about__edu`, `data-comment-anchor="about-education"`):
-   - **HETIC** (`hetic.webp`) — `2020–2026` — `Programme Grande École`
-   - **Pratt** (`pratt.webp`) — `2023` — `Creative Career Program`
+   - **Sathyabama Institute of Science & Technology, Chennai** (`sathyabama.webp`) — `Aug 2023–Apr 2027` — `Bachelor of Technology - BTech, Information Technology`
 6. **Off the clock** (`.offc`, `data-comment-anchor="about-off"`):
-   - Sentence with 3 hover/focus pop-up dotted words: `ride` (`bike.webp`), `run` (`running.webp`), `cook` (`strawberry.webp`), ending `"for friends — slightly Bear-coded."`
+   - `"Outside work, I tinker with agentic tools, contribute to open source, and keep building, breaking and shipping things."`
 7. **Team** (`.about__team`, `data-comment-anchor="about-team"`):
    | Name | Spec | Role | Color Token | Blobatar (`hue` / `shape`) | Gait | Description |
    | --- | --- | --- | --- | --- | --- | --- |
@@ -252,58 +244,44 @@ Plus persistent top-right **`.ab-presence`** avatar stack (Deepan + 4 visible ag
 
 ---
 
-### D. Case Study — Kura (`/work/kura/`) ([work/kura/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/kura/index.html))
-- **Close button**: top-left `×` button (`Escape` returns home).
-- **Hero** (`case-hero`): Kura tag pill (`icon.svg`), H1 `"From a school project to a product used in vet clinics"`, lede, facts ledger:
-  - Role: `Product, design, build` | Team: Me + 2 blobatars (Business co-founder, Designer) | Year: `2025–26 · HETIC` | Outcome: `5 clinics · 19 pets followed`.
-- **Cover Film** (`.case-cover--film`): `kura-folio.mp4` (desktop) / `kura-folio-mobile.mp4` (`<= 760px`), posters `kura-folio-poster.webp` / `kura-folio-mobile-poster.webp`, autoplays in viewport with pause/play button.
-- **Chapters** (auto-indexed by floating `.case-toc` rail):
-  1. **Context**: Oct 2025 start → 10 July 2026 production launch, team of 3.
-  2. **Problem**: Owner interviews (8 + survey) → clinic pivot; pull quote from vet nurse (`vet-nurse.webp`, Dec 2025): *"I spend more than 15 hours a week on the phone, reassuring people about benign questions."*
-  3. **Approach**: Shifted to B2B vet clinics; rapid n8n + Lovable prototype to validate & sell.
-  4. **Solution**: WhatsApp-first checkups, no app install; wide desktop/phone product swap (`a-product*.webp`), split timeline/WhatsApp (`a-timeline.webp`, `a-whatsapp.webp`), triage principle ("An answer, not a score"), interactive **`case-switch`** toggle comparing quiet checkup (`a-inbox-day1*.webp`) vs emergency (`a-inbox-day5*.webp`).
-  5. **Build**: Back-end first, ~20 PRDs in repo, Meta API verification, test harness / verification loop; tools strip (`Figma`, `pen.dev`, `Notion`, `Claude Code`, `Supabase`, `Vercel`); narrow JSON protocol visual (`a-protocol.webp`); "Zero silent send" bug lesson; login visual (`a-login*.webp`).
-  6. **Impact**: Key figures ledger — **`2`** clinics in production since July 2026, **`1h15`** won per follow-up, **`1–3 min`** owner reply time.
-- **Next case study**: **Withings Design System** (`/work/withings/`).
+### D. Case Study — KiteHut (`/work/kitehut/`) ([work/kitehut/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/kitehut/index.html))
+- **Template**: `Summary → Problem → Solution → How it works → Stack → Status & links → Results`.
+- **Facts**: Status `Building · v0.2.0 RC` | Role `Creator & AI Engineer` | Mode `Local-first · Offline` | Repo `https://github.com/DeepanB15/kiteHut`.
+- **Highlights**: Python code graph (files, symbols, imports, calls), Markdown knowledge & offline HTML graph, stale detection, hashed source-span claim verification, token-budgeted context, read-only MCP tools (core analysis needs no network, API key or LLM).
+- **Stack**: Python, FastAPI, Tree-sitter, NetworkX, MCP (confirmation against current repo pending).
+- **Status note**: v0.2.0 release candidate; README still lists v0.1.0 and Python only.
+- **Results**: Pending benchmarks (repo size indexed, retrieval accuracy, response time).
+- **Next case study**: **Tratepra** (`/work/tratepra/`).
 
 ---
 
-### E. Case Study — Withings Design System (`/work/withings/`) ([work/withings/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/withings/index.html))
-- **Hero**: Withings pill (`me/withings.webp`), H1 `"Turning a static Figma library into an AI-ready design system"`, facts:
-  - Role: `Product Designer & Design Engineer` | Team: Me + 2 Product Designers + Product Managers (`data-blob`) | Year: `2026 · Apprenticeship` | Outcome: `6 features prototyped with it`.
-- **Cover**: `cover.webp` / `cover-mobile.webp` (`Remedy_IA Design System`).
-- **Chapters**:
-  1. **Context**: Three designers bottlenecked by hardware pre-specs & onboarding copy tweaks; raw `.fig` import broke anatomy & icons.
-  2. **Build**: Individually rebuilt **62 JSX files** matching production; split previews (`a-charts.webp`, `a-biomarker.webp`).
-  3. **Workflow**: Core system separated from **7 starting templates** (3 custom screen templates + 4 linear flows); AI flows treated as interactive pre-specs with mandatory designer review checkpoint; base library previews (`a-base.webp`, `a-cell.webp`).
-  4. **Tooling & Impact**: Built **Claude2Figma** plugin — drag-and-drop HTML export → clean Auto-Layout frames, color variables, and Aeonik text styles restored in Figma.
-- **Next case study**: **CGL 94 et 77** (`/work/cgl/`).
+### E. Case Study — Tratepra (`/work/tratepra/`) ([work/tratepra/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/tratepra/index.html))
+- **Template**: `Summary → Problem → Solution → How it works → Stack → Status & links → Results`.
+- **Facts**: Status `Building · V1 MVP` | Role `Creator & AI Engineer` | Sources `News · YouTube · Trends · Reddit` | Repo `https://github.com/DeepanB15/tratepra`.
+- **Highlights**: Cross-source topic research across Google News, YouTube, Google Trends and Reddit, cited answers via local Ollama (Qwen), BERTopic clustering, explainable Trend Score, vector retrieval, change monitoring with in-app notifications.
+- **Stack**: React, FastAPI, PostgreSQL/pgvector, BERTopic, Ollama (Qwen), Docker.
+- **Results**: Pending (source counts, documents processed, example trend).
+- **Next case study**: **LeadPilotAI** (`/work/leadpilotai/`).
 
 ---
 
-### F. Case Study — CGL 94 et 77 (`/work/cgl/`) ([work/cgl/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/cgl/index.html))
-- **Hero**: CGL pill (`work/cgl/icon.svg`), H1 `"From 100 pages sorted by status to a site that leads every visitor to a volunteer"`, facts:
-  - Role: `Design, content, CMS, build` | Team: Me + board (`data-blob`) | Year: `Oct 2026 · Freelance` | Outcome: `×2.7 requests a month · 26 guides`.
-- **Cover**: `cover.webp` / `cover-mobile.webp`.
-- **Chapters**:
-  1. **Before**: Old WordPress last updated Aug 2021; `before.webp` comparison.
-  2. **After**: Three-step path from home to volunteer (`after.webp`); eviction page vs rewritten guide (`fiche-before-after.webp`).
-  3. **Bridge**: 4 decisions — (1) Problems not statuses (green tenant door / blue amicale door: `door-locataire.webp`, `door-amicale.webp`, `door-amicale-desk.webp`), (2) One main action leading to adaptive 7-subject contact form (`end-of-page*.webp`), (3) Typo/synonym-forgiving search put back (`search.webp`), (4) Old site scraped into 20 rewritten + 6 new guides keeping exact legal claims (`network.webp`).
-  4. **The other user**: Plain-French **Prismic CMS** with 25 visual variation previews, settings cut from 10 tabs to 6, 17 of 22 anchor fields removed (`build-cms.webp`).
-  5. **Build**: 5-step sequence (structure/wireframes → Figma design system + Pencil handoff → content model → scripted Prismic setup → block-by-block build checked at 4 widths); tools strip (`Figma`, `Pencil`, `Claude Code`, `Vercel`, `Prismic`); responsive strip (`widths.webp` at `375`, `768`, `1024`, `1440`).
-- **Next case study**: **Neomind Advisory** (`/work/neomind/`).
+### F. Case Study — LeadPilotAI (`/work/leadpilotai/`) ([work/leadpilotai/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/leadpilotai/index.html))
+- **Template**: `Summary → Problem → Solution → How it works → Stack → Status & links → Results`.
+- **Facts**: Status `Live` | Context `StratIQ (Co-founder)` | Exports `PDF · CSV` | Repo `https://github.com/DeepanB15/Leadpilotai`.
+- **Highlights**: Converts raw lead lists into structured company reports with insights, evidence sources, confidence indicators, PDF/CSV export and background research worker.
+- **Stack**: Next.js 14, TypeScript, Tailwind, FastAPI, Supabase (Auth and PostgreSQL), SQLAlchemy, Ollama.
+- **Live demo / Results**: Pending live demo URL, companies researched, time saved and user/client metrics.
+- **Next case study**: **Engine Vision** (`/work/engine-vision/`).
 
 ---
 
-### G. Case Study — Neomind Advisory (`/work/neomind/`) ([work/neomind/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/neomind/index.html))
-- **Hero**: Neomind pill (`work/neomind/nav.webp`), H1 `"A first website and a rebrand for a finance consultancy"`, facts:
-  - Role: `Brand, design, build` | Team: Me (solo) | Year: `2025` | Outcome: `Logo · Website`.
-- **Cover**: `cover.webp` / `cover-mobile.webp`.
-- **Chapters**:
-  1. **Context**: French EPM & CCH Tagetik consultancy (Wolters Kluwer partner) with no website.
-  2. **Approach**: 2–3 hour FigJam UX workshop → site map + home layout → 3 weeks design / 6 weeks dev (`a-workshop.webp`).
-  3. **Solution**: Redrawn mark + Webflow build; tools strip (`Figma`, `Webflow`); brand showcase (`a-brand.webp`, theme-aware `a-brand-grid.webp` / `a-brand-grid-dark.webp`, `a-brand-icon.webp`), mobile sections (`a-main.webp`), desktop expertise tabs (`a-tabs.webp`), article & client case templates (`a-content.webp`).
-- **Next case study**: **Kura** (`/work/kura/`).
+### G. Case Study — Engine Vision (`/work/engine-vision/`) ([work/engine-vision/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/engine-vision/index.html))
+- **Template**: `Summary → Problem → Solution → How it works → Stack → Status & links → Results`.
+- **Facts**: Status `Live` | Model `YOLOv8 Nano` | Classes `26 components` | Repo `https://github.com/DeepanB15/ai-engine-inspection-system`.
+- **Highlights**: YOLOv8 Nano fine-tuned on 26 engine component classes, OpenCV preprocessing, Flask API, inspection dashboard and explainable reports with states: `Present`, `Potentially Missing`, `Uncertain`.
+- **Stack**: YOLOv8 Nano, OpenCV, Flask.
+- **Live demo / Results**: Pending live demo URL, mAP, precision, recall, dataset size and inference time.
+- **Next case study**: **KiteHut** (`/work/kitehut/`).
 
 ---
 
