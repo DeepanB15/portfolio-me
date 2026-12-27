@@ -1,6 +1,6 @@
 import barba from '@barba/core';
 import Lenis from 'lenis';
-import { gsap, ScrollTrigger, prefersReduced } from './modules/motion';
+import { gsap, ScrollTrigger, prefersReduced, idle } from './modules/motion';
 import { initAnalytics, trackEvent } from './modules/analytics';
 import {
   prefetchCanvasSnapshots,
@@ -9,19 +9,33 @@ import {
   runBootCanvas,
   runCanvasRouteTransition,
 } from './modules/canvas-transition';
-import { initComments, renderPageComments, setTool, showToast } from './modules/comments';
-import { initDock, syncDock } from './modules/dock';
+import { initDock, setDockToolCallbacks, syncDock } from './modules/dock';
 import {
   abortChaos,
   initFooter,
   notifyChaosAfterEnter,
   setChaosLenisRef,
   setChaosNavigator,
+  setFooterToastHider,
 } from './modules/footer';
 import { initHero } from './modules/hero';
 import { getLastHomeWasWorks, initHomeDeal, resetHomeDealState } from './modules/home-deal';
 import { initTheme } from './modules/theme';
 import { initWorks } from './modules/works';
+
+type CommentsMod = typeof import('./modules/comments');
+let commentsMod: CommentsMod | null = null;
+let commentsPromise: Promise<CommentsMod> | null = null;
+
+function loadComments(): Promise<CommentsMod> {
+  if (commentsMod) return Promise.resolve(commentsMod);
+  commentsPromise ??= import('./modules/comments').then((mod) => {
+    mod.initComments((y) => scrollToTarget(y));
+    commentsMod = mod;
+    return mod;
+  });
+  return commentsPromise;
+}
 
 // Enable Vercel Web Analytics in production deployments on Vercel
 initAnalytics();
@@ -73,8 +87,18 @@ function mountPage(container: HTMLElement, opts: { fromNav?: boolean; startInWor
   }
 
   cleanups.push(initHero(container));
-  cleanups.push(initWorks(container));
-  cleanups.push(initFooter(container));
+  // Defer below-the-fold home sections by one frame when hero-locked to cut boot long task / TBT
+  if (ns === 'home' && container.classList.contains('is-hero')) {
+    const t = window.setTimeout(() => {
+      if (token !== mountToken) return;
+      cleanups.push(initWorks(container));
+      cleanups.push(initFooter(container));
+    }, 0);
+    cleanups.push(() => clearTimeout(t));
+  } else {
+    cleanups.push(initWorks(container));
+    cleanups.push(initFooter(container));
+  }
 
   // Route-level code splitting: load About and Case Study modules only on matching routes
   if (ns === 'about') {
@@ -95,7 +119,7 @@ function mountPage(container: HTMLElement, opts: { fromNav?: boolean; startInWor
   }
 
   rememberPageSnapshot(ns, container);
-  renderPageComments();
+  commentsMod?.renderPageComments();
   pageCleanup = () => cleanups.forEach((fn) => fn());
 }
 
@@ -121,7 +145,24 @@ function updateHeadFromContainer(container: HTMLElement): void {
 // Initialize persistent shell
 initTheme();
 initDock();
-initComments((y) => scrollToTarget(y));
+setFooterToastHider(() => commentsMod?.hideToast());
+// Wire dock tool button and keyboard shortcut before lazy comments chunk loads
+setDockToolCallbacks(
+  (tool) => {
+    loadComments().then((m) => m.setTool(tool)).catch(() => {});
+  },
+  () => {
+    loadComments().then((m) => m.togglePanel()).catch(() => {});
+  },
+);
+document.addEventListener('keydown', (ev) => {
+  if (commentsMod || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  const tag = (document.activeElement?.tagName || '').toUpperCase();
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (document.activeElement as HTMLElement | null)?.isContentEditable) return;
+  if (ev.key === 'c' || ev.key === 'C') {
+    loadComments().then((m) => m.setTool('comment')).catch(() => {});
+  }
+});
 
 // Run first-visit Figma canvas loader (or reveal immediately) and mount initial page
 const initialContainer = document.querySelector<HTMLElement>('[data-barba="container"]');
@@ -138,7 +179,12 @@ runBootCanvas().then(() => {
     });
   }
   prefetchCanvasSnapshots();
-  showToast('<span>Press <kbd>C</kbd> to leave me a comment</span>', 4600);
+  // Defer non-critical comments chunk until browser is idle (reduces mobile TBT & initial JS)
+  idle(() => {
+    loadComments()
+      .then((m) => m.showToast('<span>Press <kbd>C</kbd> to leave me a comment</span>', 4600))
+      .catch(() => {});
+  });
 });
 
 // Wire Barba.js multi-page SPA transitions with full Figma CanvasStage
@@ -151,7 +197,7 @@ barba.init({
       name: 'canvas-transition',
       leave() {
         abortChaos();
-        setTool('pointer');
+        commentsMod?.setTool('pointer');
         leaveScrollY = scrollY;
         document.documentElement.classList.add('is-transitioning');
       },

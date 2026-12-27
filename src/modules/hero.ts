@@ -1,4 +1,4 @@
-import { gsap, Draggable, InertiaPlugin, EASE, DUR, createEl, prefersReduced } from './motion';
+import { gsap, Draggable, InertiaPlugin, EASE, DUR, createEl, idle, prefersReduced } from './motion';
 
 function makeFloatFrame(obj: HTMLImageElement): HTMLSpanElement {
   const base = (obj.src.split('/').pop() || 'object').split('.')[0].replace(/-/g, ' ');
@@ -210,7 +210,13 @@ export function initHero(
       });
   };
 
-  const draggers = Draggable.create(objs, {
+  // Defer Draggable/physics setup off the critical boot task (especially helps mobile TBT)
+  let alive = true;
+  cleanups.push(() => { alive = false; });
+
+  const setupPhysics = () => {
+    if (!alive) return;
+    const draggers = Draggable.create(objs, {
     inertia: true,
     bounds: hero,
     edgeResistance: 0.7,
@@ -385,6 +391,13 @@ export function initHero(
     clearTimeout(resizeTimer);
     removeEventListener('resize', onResize);
   });
+  };
+
+  if (matchMedia('(pointer: coarse)').matches) idle(setupPhysics);
+  else {
+    const t = window.setTimeout(setupPhysics, 0);
+    cleanups.push(() => clearTimeout(t));
+  }
 
   return () => {
     cleanups.forEach((fn) => fn());

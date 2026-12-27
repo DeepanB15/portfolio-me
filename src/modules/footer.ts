@@ -1,7 +1,6 @@
 import { AGENTS, agentLook, createBlobEl } from './blob';
 import { attachGaze, type GazeHandle } from './gaze';
 import { trackEvent } from './analytics';
-import { hideToast } from './comments';
 import type { ChaosController } from './chaos';
 import type Lenis from 'lenis';
 
@@ -67,7 +66,12 @@ function fitFooterName(nameEl: HTMLElement): void {
 let chaosCtrl: ChaosController | null = null;
 let chaosModPromise: Promise<typeof import('./chaos')> | null = null;
 let chaosLenis: Lenis | null = null;
+let onHideToast: (() => void) | null = null;
 let chaosPending = false;
+
+export function setFooterToastHider(fn: () => void): void {
+  onHideToast = fn;
+}
 let chaosTimer = 0;
 let globalChaosBound = false;
 let navigateFn: (path: string) => void | Promise<void> = (path) => {
@@ -121,7 +125,7 @@ function bindGlobalChaos(): void {
     if (!btn) return;
     ev.preventDefault();
     hidePeek(btn);
-    hideToast();
+    onHideToast?.();
     trackEvent('chaos_triggered');
     if (getNs() === 'home') {
       loadChaos().then((ctrl) => ctrl.start()).catch(() => {});
@@ -166,15 +170,39 @@ export function initFooter(container: HTMLElement): () => void {
   const cleanups: Array<() => void> = [];
   const nameEl = footer.querySelector<HTMLElement>('.big-footer__name');
   if (nameEl) {
-    const runFit = () => fitFooterName(nameEl);
-    runFit();
-    document.fonts.ready.then(runFit);
-    const ro = new ResizeObserver(runFit);
-    ro.observe(footer);
-    addEventListener('resize', runFit);
+    let fitted = false;
+    const runFit = () => {
+      // Skip measuring while footer is hidden inside home hero lock to avoid boot forced reflow
+      if (container.classList.contains('is-hero')) return;
+      fitted = true;
+      fitFooterName(nameEl);
+    };
+    if (!container.classList.contains('is-hero')) {
+      document.fonts.ready.then(runFit);
+    }
+    const onDeal = () => {
+      if (!fitted) requestAnimationFrame(runFit);
+    };
+    document.addEventListener('home:deal', onDeal);
+    let ro: ResizeObserver | null = null;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          runFit();
+        }
+      }, { rootMargin: '200px' });
+      io.observe(footer);
+      cleanups.push(() => io.disconnect());
+    } else {
+      ro = new ResizeObserver(runFit);
+      ro.observe(footer);
+    }
+    const onResize = () => runFit();
+    addEventListener('resize', onResize, { passive: true });
     cleanups.push(() => {
-      ro.disconnect();
-      removeEventListener('resize', runFit);
+      ro?.disconnect();
+      document.removeEventListener('home:deal', onDeal);
+      removeEventListener('resize', onResize);
     });
   }
 

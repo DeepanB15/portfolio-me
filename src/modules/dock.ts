@@ -84,14 +84,14 @@ export function measurePillInk(instant = false): void {
     ink.style.opacity = '0';
     return;
   }
-  ink.classList.toggle('is-instant', instant);
   const right = ink.offsetLeft + ink.offsetWidth - active.offsetLeft - active.offsetWidth;
   const left = active.offsetLeft - ink.offsetLeft;
+  if (instant) ink.classList.add('is-instant');
   ink.style.clipPath = `inset(0 ${right}px 0 ${left}px round var(--r-12))`;
   ink.style.opacity = '1';
   if (instant) {
-    void ink.offsetWidth;
-    ink.classList.remove('is-instant');
+    // Clear transition suppression on the next frame instead of forcing synchronous reflow
+    requestAnimationFrame(() => ink.classList.remove('is-instant'));
   }
 }
 

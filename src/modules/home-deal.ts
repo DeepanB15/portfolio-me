@@ -1,8 +1,11 @@
 import { gsap, EASE, DUR, POP_SCALE, createEl, prefersReduced } from './motion';
 import { agentInfo, applyGait } from './blob';
 import { cursorArrowSvg } from './crew';
-import { hideToast } from './comments';
 import type Lenis from 'lenis';
+
+const hideToastEl = () => {
+  document.querySelector('.cm-toast')?.classList.remove('is-on');
+};
 
 const GANDALF = agentInfo('Peter Parker') || { name: 'Peter Parker', color: 'var(--agent-purple)' };
 
@@ -167,7 +170,7 @@ export function initHomeDeal(
       return;
     }
     setDealing(true);
-    hideToast();
+    hideToastEl();
     const fanTargets: Array<{ x: number; y: number }> = [];
     const pickPts: {
       deck?: { left: number; top: number; width: number; height: number };
