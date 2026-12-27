@@ -53,8 +53,8 @@ export function initHero(
   if (!objs.length) return () => cleanups.forEach((fn) => fn());
 
   if (!reduced) {
-    objs.forEach((obj) => {
-      const bob = gsap.to(obj, {
+    const bobs = objs.map((obj) =>
+      gsap.to(obj, {
         y: `+=${gsap.utils.random(8, 16)}`,
         rotate: gsap.utils.random(-6, 6),
         duration: gsap.utils.random(2.4, 3.8),
@@ -62,9 +62,9 @@ export function initHero(
         yoyo: true,
         repeat: -1,
         delay: gsap.utils.random(0, 1.5),
-      });
-      cleanups.push(() => bob.kill());
-    });
+      }),
+    );
+    cleanups.push(() => bobs.forEach((b) => b.kill()));
 
     const wraps = objs.map((obj) => {
       const existing = obj.parentElement?.classList.contains('float-wrap')
@@ -83,8 +83,21 @@ export function initHero(
       };
     });
 
+    let heroVisible = true;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          heroVisible = Boolean(entries[0]?.isIntersecting);
+          bobs.forEach((b) => (heroVisible ? b.resume() : b.pause()));
+        },
+        { threshold: 0.01 },
+      );
+      io.observe(hero);
+      cleanups.push(() => io.disconnect());
+    }
+
     const onParallax = (ev: PointerEvent) => {
-      if (ev.pointerType !== 'mouse') return;
+      if (!heroVisible || ev.pointerType !== 'mouse') return;
       const nx = ev.clientX / innerWidth - 0.5;
       const ny = ev.clientY / innerHeight - 0.5;
       wraps.forEach((w) => {

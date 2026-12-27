@@ -1452,11 +1452,18 @@ export function initChaos({
     }
     stopFn = () => {};
     html.classList.add('is-chaos-hold');
+    // Return home page from Works mode to Hero mode immediately so .hero is visible before measuring
+    document.dispatchEvent(new CustomEvent('home:hero'));
     if (lenisRef) lenisRef.scrollTo(0, { immediate: true });
     scrollTo(0, 0);
     let tries = 0;
     const waitTop = () => {
-      if (scrollY > 2 && tries++ < 20) {
+      const hero = container.querySelector<HTMLElement>('.hero');
+      const notReady = scrollY > 2 || container.classList.contains('is-works') || (hero && hero.offsetHeight === 0);
+      if (notReady && tries++ < 30) {
+        if (container.classList.contains('is-works')) {
+          document.dispatchEvent(new CustomEvent('home:hero'));
+        }
         if (lenisRef) lenisRef.scrollTo(0, { immediate: true });
         scrollTo(0, 0);
         requestAnimationFrame(waitTop);

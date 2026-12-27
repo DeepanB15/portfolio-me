@@ -22,7 +22,6 @@
 <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
 <meta name="color-scheme" content="light dark" />
 <script>/* theme before first paint: saved choice, else light */try{var t=localStorage.getItem('pf.theme.v1');document.documentElement.dataset.theme=t==='dark'?'dark':'light';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=document.documentElement.dataset.theme==='dark'?'#0e0e10':'#ffffff'})}catch(e){}
-document.documentElement.classList.add('is-pending');
 try{if(location.pathname==='/'&&!sessionStorage.getItem('pf.loader.v1')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-booting')}catch(e){}</script>
 <style>html.is-booting{background:#e5e5e5}html.is-booting[data-theme=dark]{background:#1e1e1e}html.is-booting body{background:0 0}html.is-booting body>:not(#canvas-transition){visibility:hidden;animation:0s 5s forwards pf-boot}html.is-pending body>:not(#canvas-transition){visibility:hidden;animation:0s 4s forwards pf-boot}@keyframes pf-boot{to{visibility:visible}}</style>
 <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -74,8 +73,8 @@ try{if(location.pathname==='/'&&!sessionStorage.getItem('pf.loader.v1')&&!matchM
   </header>
 
   <figure class="case-cover case-asset--swap" data-comment-anchor="case-cover" style="--cover-desk:2480 / 1396; --cover-phone:1616 / 1548">
-    <div class="case-asset__frame case-asset__desk"><img src="/work/engine-vision/cover.webp" alt="Engine Vision inspection viewport depicting YOLOv8 bounding boxes for Present, Potentially Missing and Uncertain engine components." width="2480" height="1396" decoding="async" fetchpriority="high" /></div>
-    <div class="case-asset__frame case-asset__phone"><img src="/work/engine-vision/cover-mobile.webp" alt="Engine Vision inspection preview." width="1616" height="1548" decoding="async" fetchpriority="high" /></div>
+    <div class="case-asset__frame case-asset__desk"><img src="/work/engine-vision/cover.webp" alt="Engine Vision inspection viewport depicting YOLOv8 bounding boxes for Present, Potentially Missing and Uncertain engine components." width="1440" height="811" decoding="async" fetchpriority="high" /></div>
+    <div class="case-asset__frame case-asset__phone"><img src="/work/engine-vision/cover-mobile.webp" alt="Engine Vision inspection preview." width="900" height="862" loading="lazy" decoding="async" /></div>
   </figure>
 
   <article class="case-body">

@@ -428,7 +428,7 @@ function buildJobs(about: HTMLElement): JobDef[] {
         const img = swap.item.querySelector('img')!;
         const cap = swap.item.querySelector('figcaption')!;
         const prev = { src: img.getAttribute('src') || '', cap: cap.textContent || '' };
-        const prevFile = prev.src.split('/').pop() || 'mac.webp';
+        const prevFile = prev.src.split('/').pop() || 'gmail.webp';
         const nextFile = swap.src.split('/').pop() || 'keyboard.webp';
         k.keep(() => {
           img.setAttribute('src', prev.src);

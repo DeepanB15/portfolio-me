@@ -2,7 +2,8 @@ import { AGENTS, agentLook, createBlobEl } from './blob';
 import { attachGaze, type GazeHandle } from './gaze';
 import { trackEvent } from './analytics';
 import { hideToast } from './comments';
-import { initChaos, type ChaosController } from './chaos';
+import type { ChaosController } from './chaos';
+import type Lenis from 'lenis';
 
 type PeekEl = HTMLSpanElement & { eyes?: GazeHandle[] | null };
 
@@ -64,12 +65,28 @@ function fitFooterName(nameEl: HTMLElement): void {
 }
 
 let chaosCtrl: ChaosController | null = null;
+let chaosModPromise: Promise<typeof import('./chaos')> | null = null;
+let chaosLenis: Lenis | null = null;
 let chaosPending = false;
 let chaosTimer = 0;
 let globalChaosBound = false;
 let navigateFn: (path: string) => void | Promise<void> = (path) => {
   location.href = path;
 };
+
+export function setChaosLenisRef(lenis: Lenis | null): void {
+  chaosLenis = lenis;
+}
+
+function loadChaos(): Promise<ChaosController> {
+  if (chaosCtrl) return Promise.resolve(chaosCtrl);
+  chaosModPromise ??= import('./chaos');
+  return chaosModPromise.then((mod) => {
+    mod.setChaosLenis(chaosLenis);
+    chaosCtrl ??= mod.initChaos({ go: navigateFn, listen: false });
+    return chaosCtrl;
+  });
+}
 
 export function setChaosNavigator(go: (path: string) => void | Promise<void>): void {
   navigateFn = go;
@@ -84,8 +101,9 @@ export function notifyChaosAfterEnter(ns: string): void {
   chaosPending = false;
   clearTimeout(chaosTimer);
   if (ns === 'home') {
-    chaosCtrl ??= initChaos({ go: navigateFn, listen: false });
-    chaosCtrl.start();
+    loadChaos().then((ctrl) => ctrl.start()).catch(() => {
+      document.documentElement.classList.remove('is-chaos-jump');
+    });
   } else {
     document.documentElement.classList.remove('is-chaos-jump');
   }
@@ -106,8 +124,7 @@ function bindGlobalChaos(): void {
     hideToast();
     trackEvent('chaos_triggered');
     if (getNs() === 'home') {
-      chaosCtrl ??= initChaos({ go: navigateFn, listen: false });
-      chaosCtrl.start();
+      loadChaos().then((ctrl) => ctrl.start()).catch(() => {});
     } else {
       chaosPending = true;
       document.documentElement.classList.add('is-chaos-jump');
@@ -125,6 +142,8 @@ function bindGlobalChaos(): void {
     const btn = (ev.target as HTMLElement | null)?.closest?.('[data-chaos]') as HTMLElement | null;
     if (btn && !btn.contains((ev as PointerEvent | FocusEvent).relatedTarget as Node | null)) {
       showPeek(btn);
+      // Warm lazy chaos chunk on hover/focus so click responds instantly
+      if (!chaosModPromise) chaosModPromise = import('./chaos');
     }
   };
   const onLeave = (ev: Event) => {

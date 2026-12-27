@@ -1,7 +1,6 @@
 import barba from '@barba/core';
 import Lenis from 'lenis';
 import { gsap, ScrollTrigger, prefersReduced } from './modules/motion';
-import { initAbout } from './modules/about';
 import { initAnalytics, trackEvent } from './modules/analytics';
 import {
   prefetchCanvasSnapshots,
@@ -10,11 +9,15 @@ import {
   runBootCanvas,
   runCanvasRouteTransition,
 } from './modules/canvas-transition';
-import { initCaseStudy } from './modules/case-study';
-import { setChaosLenis } from './modules/chaos';
 import { initComments, renderPageComments, setTool, showToast } from './modules/comments';
 import { initDock, syncDock } from './modules/dock';
-import { abortChaos, initFooter, notifyChaosAfterEnter, setChaosNavigator } from './modules/footer';
+import {
+  abortChaos,
+  initFooter,
+  notifyChaosAfterEnter,
+  setChaosLenisRef,
+  setChaosNavigator,
+} from './modules/footer';
 import { initHero } from './modules/hero';
 import { getLastHomeWasWorks, initHomeDeal, resetHomeDealState } from './modules/home-deal';
 import { initTheme } from './modules/theme';
@@ -31,7 +34,7 @@ const lenis = new Lenis({
   syncTouch: false,
 });
 
-setChaosLenis(lenis);
+setChaosLenisRef(lenis);
 setChaosNavigator((path) => barba.go(path));
 
 lenis.on('scroll', ScrollTrigger.update);
@@ -51,9 +54,11 @@ function scrollToTarget(target: number | HTMLElement, immediate = false): void {
 
 let pageCleanup: (() => void) | null = null;
 let leaveScrollY = 0;
+let mountToken = 0;
 
 function mountPage(container: HTMLElement, opts: { fromNav?: boolean; startInWorks?: boolean } = {}): void {
   pageCleanup?.();
+  const token = ++mountToken;
   const cleanups: Array<() => void> = [];
   const ns = resolveNamespace(location.pathname, container.dataset.barbaNamespace || 'home');
 
@@ -69,14 +74,25 @@ function mountPage(container: HTMLElement, opts: { fromNav?: boolean; startInWor
 
   cleanups.push(initHero(container));
   cleanups.push(initWorks(container));
-  cleanups.push(initAbout(container));
-  cleanups.push(
-    initCaseStudy(container, () => {
-      resetHomeDealState(true);
-      barba.go('/');
-    }),
-  );
   cleanups.push(initFooter(container));
+
+  // Route-level code splitting: load About and Case Study modules only on matching routes
+  if (ns === 'about') {
+    import('./modules/about').then(({ initAbout }) => {
+      if (token !== mountToken) return;
+      cleanups.push(initAbout(container));
+    }).catch(() => {});
+  } else if (ns.startsWith('project')) {
+    import('./modules/case-study').then(({ initCaseStudy }) => {
+      if (token !== mountToken) return;
+      cleanups.push(
+        initCaseStudy(container, () => {
+          resetHomeDealState(true);
+          barba.go('/');
+        }),
+      );
+    }).catch(() => {});
+  }
 
   rememberPageSnapshot(ns, container);
   renderPageComments();

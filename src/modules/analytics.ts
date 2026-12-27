@@ -4,8 +4,9 @@ let enabled = false;
 
 export function initAnalytics(): void {
   if (typeof window === 'undefined') return;
-  const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
-  if (!import.meta.env.PROD || isLocal) return;
+  const host = window.location.hostname;
+  // Vercel Web Analytics script only exists on Vercel deployments (avoids 404 on Cloudflare Pages)
+  if (!import.meta.env.PROD || !host.endsWith('.vercel.app')) return;
 
   enabled = true;
   inject({

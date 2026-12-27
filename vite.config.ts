@@ -14,6 +14,12 @@ export default defineConfig({
         leadpilotai: resolve(__dirname, 'work/leadpilotai/index.html'),
         engineVision: resolve(__dirname, 'work/engine-vision/index.html'),
       },
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/gsap')) return 'gsap';
+          if (id.includes('node_modules/lenis') || id.includes('node_modules/@barba')) return 'vendor';
+        },
+      },
     },
   },
 });

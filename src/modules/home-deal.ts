@@ -579,6 +579,7 @@ export function initHomeDeal(
 
   const onForceHero = () => {
     activeTl?.progress(1);
+    setDealing(false);
     returnToHero({ instant: true });
   };
   const onTidy = (ev: Event) => {

@@ -90,13 +90,20 @@ function getSnapshot(ns: string): HTMLElement | null {
 }
 
 export function prefetchCanvasSnapshots(): void {
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (conn?.saveData || (conn?.effectiveType && /2g|3g/i.test(conn.effectiveType))) return;
   idle(() => {
-    const targets = PAGES.filter((p) => p.path && !snapshotCache.has(p.ns));
+    const currentNs = document.querySelector<HTMLElement>('[data-barba="container"]')?.dataset.barbaNamespace;
+    // On home/about, only warm primary sibling pages; warm case studies once on /work/ or a case page
+    const wantCases = currentNs === 'work' || currentNs?.startsWith('project');
+    const targets = PAGES.filter(
+      (p) => p.path && !snapshotCache.has(p.ns) && (wantCases || p.fp === 'site'),
+    );
     targets.forEach((p, idx) => {
       if (!p.path || inflightPrefetch.has(p.ns)) return;
       inflightPrefetch.add(p.ns);
       window.setTimeout(() => {
-        fetch(p.path!, { credentials: 'same-origin' })
+        fetch(p.path!, { credentials: 'same-origin', priority: 'low' } as RequestInit)
           .then((res) => (res.ok ? res.text() : null))
           .then((html) => {
             if (!html) return;
@@ -107,7 +114,7 @@ export function prefetchCanvasSnapshots(): void {
           .catch(() => {
             /* offline */
           });
-      }, idx * 140);
+      }, 900 + idx * 350);
     });
   });
 }
