@@ -174,7 +174,7 @@ Every HTML file shares the same `<body data-barba="wrapper">` shell:
     - `AI Engineer and freelancer, based in India.`
     - `Building intelligent systems, AI agents & software.`
   - Two glossy CTAs (`.hero__cta`):
-    - Light pill: `Get in touch` (`mailto:deepan.b.150706@gmail.com`, `data-no-barba`)
+    - Light pill: `Get in touch` (`https://mail.google.com/mail/?view=cm&fs=1&to=deepan.b.150706@gmail.com`, `target="_blank"`, `data-no-barba`)
     - Blue pill: `Works` (`#works` — triggers Gandalf card deal)
   - Hint line: `Press [C]` (desktop) / `Tap [comment icon]` (touch) `to leave me a comment anywhere`.
 
