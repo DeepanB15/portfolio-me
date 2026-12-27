@@ -4,7 +4,7 @@ import { createCursors, initPointerTracker, pointerState, type FakeCursor } from
 import type Lenis from 'lenis';
 
 const CHAOS_AGENTS = ['Spider-Man Noir', 'Spider-Punk', 'Miles Morales', 'Spider-Man India', 'Peter Parker'];
-const CHAOS_AVATAR = '/me/quentin-chaos.webp';
+const CHAOS_AVATAR = '/me/deepan-chaos.webp';
 const OBJECT_FILES = [
   'antigravity.webp',
   'claude-code.webp',
@@ -429,11 +429,11 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
 
   const copySpecs: Array<[HTMLElement, ...string[]]> = [
     [nameText, getText(nameText)],
-    [titleEl, getText(titleEl), 'I design digital products digital products digital products digital'],
+    [titleEl, getText(titleEl), 'I build AI systems AI systems AI systems AI systems'],
     [
       ledes[0],
       getText(ledes[0]),
-      'Deepan led design at NASA, Apple and the Louvre.[1] He has been shaping the colour blue since 1998.[2]',
+      'Deepan trained 400 AI agents at NASA and OpenAI.[1] Currently teaching them to center a div.[2]',
     ],
     [ledes[1], getText(ledes[1])],
     [ctaLight, getText(ctaLight)],
@@ -813,7 +813,7 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
   ['A', 'B', 'A', 'B'].forEach((v, i) => {
     const t = 9.3 + i * 0.42;
     master.call(() => {
-      nameText.textContent = v === 'B' ? 'Deepam' : 'Deepan';
+      nameText.textContent = 'Deepan';
     }, undefined, t);
     showKey(
       saruman,
@@ -1142,17 +1142,16 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
     });
   };
   const rewrites = new Map<HTMLElement, string[]>([
-    [nameText, ['Jony Ive', 'Steve Jobs', 'Virgil Abloh', 'Deepam', 'Deepan AI']],
     [titleEl, ['I build AI systems.', 'I ship real AI products.', 'I build agents. Agents build apps.', 'I prompt intelligent systems', 'I build products (and vibes)']],
-    [ctaLight, ['Let’s sync', 'Get in touch (2)', 'Book a call', 'Hire me', 'Slide into my DMs']],
+    [ctaLight, ['Let’s sync', 'Get in touch (2)', 'Book a call', 'Hire Deepan', 'Slide into my DMs']],
     [ctaBlue, ['Case studies', 'Portfolio v2', 'Selected works', 'Works (final)', 'Proof of work']],
-    [selCompany, ['KiteHut ✨', 'Stealth', 'KiteHut (AI edition)', 'a stealth startup']],
+    [selCompany, ['KiteHut ✨', 'KiteHut (AI edition)', 'KiteHut v9.9', 'KiteHut (probably)']],
   ]);
-  if (ledes[0]) rewrites.set(ledes[0], ['AI Engineer and freelancer. 10x builder, 100x on a good day.', 'AI Engineer, prompt engineer, thought leader.', 'Based in India. Shipping globally.']);
+  if (ledes[0]) rewrites.set(ledes[0], ['AI Engineer and freelancer. 10x builder, 100x on a good day.', 'AI Engineer, agent wrangler, shipping from Chennai.', 'Based in India. Shipping globally.']);
   if (ledes[1]) rewrites.set(ledes[1], ['Building intelligent systems, AI agents, software, a podcast and a newsletter.', 'Building everything, end to end, autonomously.']);
-  const textTargets = [titleEl, nameText, ...ledes, ctaLight, ctaBlue, selCompany].filter(Boolean) as HTMLElement[];
+  const textTargets = [titleEl, ...ledes, ctaLight, ctaBlue, selCompany].filter(Boolean) as HTMLElement[];
   const jobCopy = (c: ChaosCursor) => {
-    const t = pickFree(textTargets.filter((e) => e !== nameText || Math.random() < 0.35));
+    const t = pickFree(textTargets);
     if (!t) return null;
     const opts = rewrites.get(t);
     return doJob(c, t, (b) => ({ x: b.left + Math.min(b.width * 0.8, 160), y: b.y }), (tl, follow) => {
@@ -1281,7 +1280,7 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
       gsap.delayedCall(1.2, () => {
         if (stopped) return;
         const [s0, s1] = footerSpans;
-        if (s0) { saveHtml(s0); s0.textContent = 'Deepam.ai'; }
+        if (s0) { saveHtml(s0); s0.textContent = 'Deepan'; }
         if (s1) { saveHtml(s1); s1.textContent = ''; }
         if (s0?.parentElement) addNote(merlin, 'Rebrand in progress.', s0.parentElement, 'top');
       });
