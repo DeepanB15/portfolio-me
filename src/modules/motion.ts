@@ -79,7 +79,7 @@ export const COMMENTS_CFG = {
   introOnLoad: false,
   loaderMaxWait: 4,
   owner: {
-    name: 'Quentin',
+    name: 'Deepan',
     color: '#0D0D0D',
     css: 'var(--owner)',
     avatar: '/me/quentin.webp',

@@ -386,7 +386,7 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
   const [ctaLight, ctaBlue] = [...ctaRow.querySelectorAll<HTMLElement>('a')];
   const atLabel = atEl.querySelector<HTMLElement>(':scope > span')!;
   const selBar = atEl.querySelector<HTMLElement>('.sel-bar')!;
-  const selLogo = selBar.querySelector<HTMLElement>('.sel-bar__logo')!;
+  const selLogo = selBar.querySelector<HTMLElement>('.sel-bar__logo');
   const selCompany = selBar.querySelector<HTMLElement>('.sel-bar__btn span')!;
   const heroGroup = [avatar, helloEl, atEl, titleEl, ...ledes, ctaLight, ctaBlue, hintEl].filter(Boolean) as HTMLElement[];
 
@@ -435,7 +435,7 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
     [
       ledes[0],
       getText(ledes[0]),
-      'Quentin led design at NASA, Apple and the Louvre.[1] He has been shaping the colour blue since 1998.[2]',
+      'Deepan led design at NASA, Apple and the Louvre.[1] He has been shaping the colour blue since 1998.[2]',
     ],
     [ledes[1], getText(ledes[1])],
     [ctaLight, getText(ctaLight)],
@@ -506,10 +506,11 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
 
   gsap.set([...heroGroup, ...floatObjs], { opacity: 0 });
   [ctaLight, ctaBlue, selBar].forEach((el) => el.classList.add('chaos-raw'));
-  gsap.set([selBar, selLogo], { opacity: 0 });
+  const selTargets = [selBar, selLogo].filter(Boolean) as HTMLElement[];
+  gsap.set(selTargets, { opacity: 0 });
   onRestore(() => {
     selBar.classList.remove('chaos-raw');
-    gsap.set([selBar, selLogo], { clearProps: 'opacity,transform' });
+    gsap.set(selTargets, { clearProps: 'opacity,transform' });
   });
   onRestore(() => {
     [ctaLight, ctaBlue].forEach((el) => el.classList.remove('chaos-raw'));
@@ -519,7 +520,7 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
   });
 
   html.classList.remove('is-chaos-jump');
-  [...heroGroup, ctaRow, selBar, selLogo, ...extraCtas].forEach((el) => boxes.set(el, docBox(el)));
+  [...heroGroup, ctaRow, selBar, ...(selLogo ? [selLogo] : []), ...extraCtas].forEach((el) => boxes.set(el, docBox(el)));
   const scaleK = parseFloat(heroInner.style.scale) || 1;
   charStacks.forEach((list) => list.forEach((s) => charBoxes.set(s, [...s.children].map(docBox))));
 
@@ -783,10 +784,12 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
   clickAt(saruman, 4.1);
   showKey(saruman, 'Fill · Surface', 4.13, 0.45, 'chaos-key--value');
   applyStyle(selBar, 4.3);
-  moveTo(saruman, mid(boxes.get(selLogo)!), 4.85);
-  clickAt(saruman, 4.85);
-  showKey(saruman, 'withings.svg', 4.88, 0.45);
-  master.fromTo(selLogo, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: DUR.base, ease: EASE.pop, immediateRender: false }, 5);
+  if (selLogo) {
+    moveTo(saruman, mid(boxes.get(selLogo)!), 4.85);
+    clickAt(saruman, 4.85);
+    showKey(saruman, 'logo.svg', 4.88, 0.45);
+    master.fromTo(selLogo, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: DUR.base, ease: EASE.pop, immediateRender: false }, 5);
+  }
   typeSpan(saruman, selCompany, charStacks.get(selCompany)![0], 5.5, 0.4);
   new Image().src = CHAOS_AVATAR;
   moveTo(saruman, mid(avBox), 6.6);
@@ -812,7 +815,7 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
   ['A', 'B', 'A', 'B'].forEach((v, i) => {
     const t = 9.3 + i * 0.42;
     master.call(() => {
-      nameText.textContent = v === 'B' ? 'Quentim Brivet' : 'Quentin Brivet';
+      nameText.textContent = v === 'B' ? 'Deepam' : 'Deepan';
     }, undefined, t);
     showKey(
       saruman,
@@ -1141,14 +1144,14 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
     });
   };
   const rewrites = new Map<HTMLElement, string[]>([
-    [nameText, ['Jony Ive', 'Steve Jobs', 'Virgil Abloh', 'Pierre Niney', 'Leonardo da Vinci', 'Quentin Tarantino', 'Quentin Dupieux', 'Quentin Blake', 'Quentim Brivet']],
-    [titleEl, ['I design digital products.', 'I ship digital products', 'I design products. Agents ship them.', 'I prompt digital products', 'I design products (and vibes)', 'I used to design digital products']],
+    [nameText, ['Jony Ive', 'Steve Jobs', 'Virgil Abloh', 'Deepam', 'Deepan AI']],
+    [titleEl, ['I build AI systems.', 'I ship real AI products.', 'I build agents. Agents build apps.', 'I prompt intelligent systems', 'I build products (and vibes)']],
     [ctaLight, ['Let’s sync', 'Get in touch (2)', 'Book a call', 'Hire me', 'Slide into my DMs']],
     [ctaBlue, ['Case studies', 'Portfolio v2', 'Selected works', 'Works (final)', 'Proof of work']],
-    [selCompany, ['Withings ✨', 'Stealth', 'Withings (AI edition)', 'a stealth startup']],
+    [selCompany, ['KiteHut ✨', 'Stealth', 'KiteHut (AI edition)', 'a stealth startup']],
   ]);
-  if (ledes[0]) rewrites.set(ledes[0], ['Product designer and design engineer. 10x designer, 100x on a good day.', 'Award-winning designer. The awards are pending.', 'Led design at NASA, Apple and the Louvre.[1]', 'Fresh out of HETIC, Stanford (online) and YouTube.']);
-  if (ledes[1]) rewrites.set(ledes[1], ['I design and build products, design systems, AI workflows, websites, brands, a podcast and a newsletter.', 'Previously at a stealth startup. Currently at a different stealth startup.']);
+  if (ledes[0]) rewrites.set(ledes[0], ['AI Engineer and freelancer. 10x builder, 100x on a good day.', 'AI Engineer, prompt engineer, thought leader.', 'Based in India. Shipping globally.']);
+  if (ledes[1]) rewrites.set(ledes[1], ['Building intelligent systems, AI agents, software, a podcast and a newsletter.', 'Building everything, end to end, autonomously.']);
   const textTargets = [titleEl, nameText, ...ledes, ctaLight, ctaBlue, selCompany].filter(Boolean) as HTMLElement[];
   const jobCopy = (c: ChaosCursor) => {
     const t = pickFree(textTargets.filter((e) => e !== nameText || Math.random() < 0.35));
@@ -1280,8 +1283,8 @@ function runChaos(container: HTMLElement, onDone: () => void): () => void {
       gsap.delayedCall(1.2, () => {
         if (stopped) return;
         const [s0, s1] = footerSpans;
-        if (s0) { saveHtml(s0); s0.textContent = 'Quentim'; }
-        if (s1) { saveHtml(s1); s1.textContent = 'Brivet.ai'; }
+        if (s0) { saveHtml(s0); s0.textContent = 'Deepam.ai'; }
+        if (s1) { saveHtml(s1); s1.textContent = ''; }
         if (s0?.parentElement) addNote(merlin, 'Rebrand in progress.', s0.parentElement, 'top');
       });
     }

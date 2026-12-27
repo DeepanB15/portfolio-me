@@ -1,4 +1,4 @@
-# Quentin Brivet Portfolio — Complete Details (`detail.md`)
+# Deepan Portfolio — Complete Details (`detail.md`)
 
 Complete reference for the portfolio in `c:\Users\Deepan B\Desktop\portfolio`, documenting every page, section, piece of content, project fact, design token, interactive system, animation workflow, shortcut, storage key, and file.
 
@@ -6,7 +6,7 @@ Complete reference for the portfolio in `c:\Users\Deepan B\Desktop\portfolio`, d
 
 ## 1. Overview & Tech Stack
 
-- **Subject**: **Quentin Brivet** — Product designer & design engineer based in Paris, France (`hello@quentinbrivet.fr`).
+- **Subject**: **Deepan** — AI Engineer and freelancer based in India, currently building [KiteHut](https://github.com/DeepanB15/kiteHut).
 - **Source site**: `https://quentinbrivet.fr/` (1:1 multi-page Vite rebuild matching layout, copy, assets, CSS tokens, and interactive Figma-inspired workflows).
 - **Theme default**: **Light mode** on first visit (persisted user toggle overrides via `localStorage['pf.theme.v1']`).
 
@@ -35,13 +35,13 @@ Complete reference for the portfolio in `c:\Users\Deepan B\Desktop\portfolio`, d
 ### Published Routes ([vite.config.ts](file:///c:/Users/Deepan%20B/Desktop/portfolio/vite.config.ts))
 | Route | File | Barba `namespace` | File Page Group (`fp`) | Canvas Grid (`col, row`) | Title |
 | --- | --- | --- | --- | --- | --- |
-| `/` | [index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/index.html) | `home` | `site` | `(0, 0)` | `Quentin Brivet — Product designer & design engineer, Paris` |
-| `/work/` | [work/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/index.html) | `work` | `site` | `(1, 0)` | `Selected work — Quentin Brivet, product designer` |
-| `/about/` | [about/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/about/index.html) | `about` | `site` | `(2, 0)` | `About Quentin Brivet — Product builder, design & code` |
-| `/work/kura/` | [work/kura/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/kura/index.html) | `project` | `cases` | `(0, 0)` | `Kura, post-op pet follow-up on WhatsApp — Quentin Brivet` |
-| `/work/withings/` | [work/withings/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/withings/index.html) | `project-withings` | `cases` | `(1, 0)` | `Withings Design System, AI-ready — Quentin Brivet` |
-| `/work/cgl/` | [work/cgl/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/cgl/index.html) | `project-cgl` | `cases` | `(2, 0)` | `CGL 94 et 77, tenants’ association website — Quentin Brivet` |
-| `/work/neomind/` | [work/neomind/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/neomind/index.html) | `project-neomind` | `cases` | `(3, 0)` | `Neomind Advisory, website & rebrand — Quentin Brivet` |
+| `/` | [index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/index.html) | `home` | `site` | `(0, 0)` | `Deepan — AI Engineer & Freelancer` |
+| `/work/` | [work/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/index.html) | `work` | `site` | `(1, 0)` | `Selected work — Deepan` |
+| `/about/` | [about/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/about/index.html) | `about` | `site` | `(2, 0)` | `About Deepan — AI Engineer & Freelancer` |
+| `/work/kura/` | [work/kura/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/kura/index.html) | `project` | `cases` | `(0, 0)` | `Kura, post-op pet follow-up on WhatsApp — Deepan` |
+| `/work/withings/` | [work/withings/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/withings/index.html) | `project-withings` | `cases` | `(1, 0)` | `Withings Design System, AI-ready — Deepan` |
+| `/work/cgl/` | [work/cgl/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/cgl/index.html) | `project-cgl` | `cases` | `(2, 0)` | `CGL 94 et 77, tenants’ association website — Deepan` |
+| `/work/neomind/` | [work/neomind/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/neomind/index.html) | `project-neomind` | `cases` | `(3, 0)` | `Neomind Advisory, website & rebrand — Deepan` |
 | *(unreleased)* | — | `project-neurora` | `cases` | `(4, 0)` | `Neurora` (Coming soon) |
 | *(unreleased)* | — | `project-gentour` | `cases` | `(5, 0)` | `Gentour` (Coming soon) |
 
@@ -70,7 +70,7 @@ Complete reference for the portfolio in `c:\Users\Deepan B\Desktop\portfolio`, d
 
 ### Configuration & Global Styles
 - [public/styles.css](file:///c:/Users/Deepan%20B/Desktop/portfolio/public/styles.css) (`138,081` B) — single global stylesheet combining `main.css`, `avatar.css`, and `gaze.css` (`@property --mo-track-*`).
-- [public/site.webmanifest](file:///c:/Users/Deepan%20B/Desktop/portfolio/public/site.webmanifest) — PWA manifest (`name: "Quentin Brivet"`, `short_name: "Quentin"`, `start_url: "/"`, white theme/background, SVG/180/512 icons).
+- [public/site.webmanifest](file:///c:/Users/Deepan%20B/Desktop/portfolio/public/site.webmanifest) — PWA manifest (`name: "Deepan"`, `short_name: "Deepan"`, `start_url: "/"`, white theme/background, SVG/180/512 icons).
 - [vercel.json](file:///c:/Users/Deepan%20B/Desktop/portfolio/vercel.json) — `Cache-Control` headers: `/fonts/*` immutable 1 year; `/objects/*` and `/me/*` 7 days + 1 day SWR.
 
 ---
@@ -168,13 +168,13 @@ Every HTML file shares the same `<body data-barba="wrapper">` shell:
   4. `claude-code.webp` (`--x: 15%`, `--y: 64%`, `--w: 140px`, `data-depth="0.8"`)
   5. `bike.webp` (`--x: 71%`, `--y: 70%`, `--w: 190px`, `data-depth="0.7"`)
 - **Centered content** (`.hero__inner`):
-  - Circular avatar `/me/quentin.webp` (`72×72`, `fetchpriority="high"`).
-  - Intro heading: `I’m` + Figma component-selected `<h1>` **`Quentin Brivet`** (purple bounding box + 4 corner handles `.sel__c`, `data-comment-anchor="home-name"`).
-  - Company pill: `Currently at` → glossy link pill to `https://www.withings.com` with `/me/withings.webp` (`18×18`) + `Withings`.
-  - Display tagline: `I design products and ship them with AI.`
+  - Circular avatar `/me/quentin.webp` (`72×72`, `fetchpriority="high"`, `alt="Deepan"`).
+  - Intro heading: `I’m` + Figma component-selected `<h1>` **`Deepan`** (purple bounding box + 4 corner handles `.sel__c`, `data-comment-anchor="home-name"`).
+  - Project pill: `Currently building` → glossy link pill to `https://github.com/DeepanB15/kiteHut` with `18×18` KiteHut logo (`/me/kitehut.png`) and `KiteHut`.
+  - Display tagline: `I build AI systems and ship them as real products.`
   - Two lede paragraphs:
-    - `Product designer and design engineer, based in Paris. Just graduated from HETIC.` (`HETIC` triggers a floating graduation cap `🎓` tooltip on hover/focus).
-    - `I build products, design systems, AI workflows, websites and brands, end to end.`
+    - `AI Engineer and freelancer, based in India.`
+    - `Building intelligent systems, AI agents & software.`
   - Two glossy CTAs (`.hero__cta`):
     - Light pill: `Get in touch` (`mailto:hello@quentinbrivet.fr`, `data-no-barba`)
     - Blue pill: `Works` (`#works` — triggers Gandalf card deal)
@@ -193,12 +193,12 @@ Hidden while `/` is locked in `.is-hero`, then dealt into a 2-column grid (1-col
 | 6 | **Gentour** | `.p-gentour` | `aria-disabled="true"` | `Coming soon` | `Product · Brand` | — | `card.webp` / `card-mobile.webp` |
 
 #### Section 3: Big Footer (`.big-footer`, `data-comment-anchor="footer"`) — reused on `/`, `/work/`, `/about/`
-- **Component frame** (`.big-footer__frame`): diamond SVG icon + `Frame 12847` label above full-width fitted wordmark **`Quentin Brivet`** (`--fit` auto-computed: `216px` at 1440 px, `52px` at 390 px).
+- **Component frame** (`.big-footer__frame`): diamond SVG icon + `Frame 12847` label above full-width fitted wordmark **`Deepan`** (dynamically sized via `--fit`).
 - **Social icon buttons** (`.socials`, `.glossy-icon`):
   - WhatsApp: `https://wa.me/33660053107`
   - Instagram: `https://www.instagram.com/madebyqwentin/`
   - LinkedIn: `https://www.linkedin.com/in/quentin-brivet-ab34581b8`
-  - Dribbble: `https://dribbble.com/QuentinBrivet`
+  - X: `https://x.com/` (placeholder until profile URL is provided)
 - **Legal & easter-egg button**: `© 2026` + `<button data-chaos>Let the agents work unsupervised</button>` (hover reveals 3 peeking OKLCH blobatars tracking pointer; click triggers full AgentChaos takeover on `/`, or jumps to `/` and runs it).
 
 ---
@@ -212,14 +212,14 @@ Hidden while `/` is locked in `.is-hero`, then dealt into a 2-column grid (1-col
 
 ### C. About — `/about/` ([about/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/about/index.html))
 
-Plus persistent top-right **`.ab-presence`** avatar stack (Quentin + 4 visible agents + `+3` dropdown to follow any roaming agent with `.ab-follow` banner).
+Plus persistent top-right **`.ab-presence`** avatar stack (Deepan + 4 visible agents + `+3` dropdown to follow any roaming agent with `.ab-follow` banner).
 
 1. **Intro** (`.about__intro`, `data-comment-anchor="about-intro"`):
    - Avatar `/me/quentin.webp` (`40×40`), chip `<h1>About</h1>`, claim `Product Builder — Design & Code.` (em dash has tooltip `"Human double dash"`).
    - 3 narrative paragraphs covering transition from designer to designer-engineer and AI-native workflows.
    - Glossy email CTA: `hello@quentinbrivet.fr`.
 2. **Now** (`.now`, `data-comment-anchor="about-now"`):
-   - Figma presence card (`.now__card.paris__card.is-away`): Quentin avatar with away dot, status **`Away`** / `Exploring Leonida` (GTA VI easter egg), live `Europe/Paris` clock (`[data-now-clock]`, 24-hour format).
+   - Figma presence card (`.now__card.paris__card.is-away`): Deepan avatar with away dot, status **`Away`** / `Exploring Leonida` (GTA VI easter egg), live `Europe/Paris` clock (`[data-now-clock]`, 24-hour format).
    - Location: `Based in Paris, France` + live Open-Meteo weather (`[data-weather]`, `temperature_2m`, `weather_code`, `is_day` sun/moon icons).
    - Hover/tap pops 3 Paris objects out of the top-right corner: `paris-arc.webp`, `paris-eiffel.webp`, `paris-baguette.webp`.
 3. **My toolkit** (`.about__toolkit`, `data-comment-anchor="about-toolkit"`):
@@ -229,7 +229,7 @@ Plus persistent top-right **`.ab-presence`** avatar stack (Quentin + 4 visible a
    | --- | --- | --- | --- |
    | **Withings** (`withings.webp`) | `2025–Now` | Product Designer | Designing new health features and looking after the design system, in Figma and Claude. |
    | **Kura** (`work/kura/nav.webp`) | `2025–Now` | Co-founder | VetTech SaaS that automates post-op follow-up over WhatsApp. Product, design and code. |
-   | **Freelance (Quentin Brivet EI)** (`quentin-ei.webp`) | `2023–Now` | Product Builder — Design & Code | Identities, design systems, websites and apps. |
+   | **Freelance (Deepan)** (`quentin-ei.webp`) | `2023–Now` | Product Builder — Design & Code | Identities, design systems, websites and apps. |
    | **Chiva-Som, Bangkok** (`chiva-som.webp`) | `2025` | Digital Marketing Intern | Digital strategy, CRM and editorial content for a luxury wellness resort in Thailand. |
    | **Synerg’hetic** (`synerghetic.webp`) | `2023–2025` | Project & Sales Lead | HETIC’s junior enterprise: sold and ran web projects, websites and SaaS products. |
 5. **Education** (`.about__edu`, `data-comment-anchor="about-education"`):
@@ -240,7 +240,7 @@ Plus persistent top-right **`.ab-presence`** avatar stack (Quentin + 4 visible a
 7. **Team** (`.about__team`, `data-comment-anchor="about-team"`):
    | Name | Spec | Role | Color Token | Blobatar (`hue` / `shape`) | Gait | Description |
    | --- | --- | --- | --- | --- | --- | --- |
-   | **Quentin** | Direction | Product Builder & Design Engineer | `--accent` | Photo (`/me/quentin.webp`) | — | Writes briefs, sets direction, approves every pixel. |
+   | **Deepan** | Direction | AI Engineer & Freelancer | `--accent` | Photo (`/me/quentin.webp`) | — | Writes briefs, sets direction, approves every pixel. |
    | **Merlin** | Copy | Content & microcopy | `--agent-cyan` | `235` / `0.82` | `curve: 1.8`, `power1.inOut`, overshoot `0.1`, distracted | Case study structure, UI labels, alt text, errors. |
    | **Morgana** | Front-end | Components & interactions | `--agent-pink` | `345` / `0.93` | `curve: 0.8`, `power3.out`, adjust | Cards, dock, comment composer, case study blocks. |
    | **Gandalf** | Motion | Animation & transitions | `--agent-purple` | `298` / `0.965` | `curve: 0.8`, `sine.inOut`, pace `0.75` | GSAP timelines, canvas transitions, home deal, tour. |
@@ -335,7 +335,7 @@ Plus persistent top-right **`.ab-presence`** avatar stack (Quentin + 4 visible a
    - Deterministic NFC-normalized hash seeding 10 body shapes (`round`, `organic`, `boxy`, `capsule`, `nub`, `cloud`, `droplet`, `hexagon`, `sun`, `triangle`), OKLCH gamut clamping, WCAG contrast checks (`1.25` head/bg, `4.5` eye/head), blink/saccade CSS timings, and spherical eye projection (`hover: hover` & `pointer: fine`, reduced-motion aware).
 9. **Comments System** ([comments.ts](file:///c:/Users/Deepan%20B/Desktop/portfolio/src/modules/comments.ts)):
    - `C` toggles comment mode, click pins to nearest `[data-comment-anchor]` (or % x / px y).
-   - Persistent anonymous animal identity (`Anonymous Otter/Fox/...`), optional `Add your name` + email validation, `@mention` autocomplete (Quentin + 7 agents), emoji picker with custom SVGs (`/emoji/custom/manifest.json`), threaded replies, cross-tab `BroadcastChannel('pf-comments')` + `storage` sync, and summoning the mentioned agent's cursor to reply inline.
+   - Persistent anonymous animal identity (`Anonymous Otter/Fox/...`), optional `Add your name` + email validation, `@mention` autocomplete (Deepan + 7 agents), emoji picker with custom SVGs (`/emoji/custom/manifest.json`), threaded replies, cross-tab `BroadcastChannel('pf-comments')` + `storage` sync, and summoning the mentioned agent's cursor to reply inline.
 10. **Works Hover Videos & Case-Study Extras** ([works.ts](file:///c:/Users/Deepan%20B/Desktop/portfolio/src/modules/works.ts), [case-study.ts](file:///c:/Users/Deepan%20B/Desktop/portfolio/src/modules/case-study.ts), [build-it.ts](file:///c:/Users/Deepan%20B/Desktop/portfolio/src/modules/build-it.ts)):
     - Desktop fine pointers (`>= 1025px`, non-`saveData`) preload hover MP4s `200px` before entering the viewport (`withings-card.mp4` plays once).
     - Case studies add floating `.case-toc` chapter rail, viewport-synced film play/pause, GSAP `case-switch` crossfade, `[data-build]` Design→Code crew builder, and `.case-next[aria-disabled]` crew construction loop.
