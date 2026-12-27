@@ -513,18 +513,26 @@ class CanvasStage {
   loaderTimeline(): gsap.core.Timeline {
     const { W, H } = this;
     const to = this.to.rect;
-    const z0 = W < BP.tablet ? 0.6 : 0.5;
-    const z1 = W < BP.tablet ? 0.66 : 0.58;
+    const z0 = W < BP.tablet ? 0.6 : 0.52;
+    const z1 = W < BP.tablet ? 0.65 : 0.57;
     const k = 1 / z0;
     const tl = gsap.timeline({ paused: true, defaults: { overwrite: false } });
-    const holdEnd = 1.25;
+    const holdEnd = 2.45;
+    // Allow carried elements and selection badges to enter from outside the Home frame edge,
+    // while keeping below-the-fold sections hidden so only the Hero frame shows on the canvas
+    this.to.el.style.overflow = 'visible';
+    this.to.el.style.contain = 'none';
+    this.to.el.querySelectorAll<HTMLElement>('.works, .big-footer').forEach((sec) => {
+      sec.style.display = 'none';
+    });
 
     tl.set(this.bg, { autoAlpha: 1 }, 0)
       .set(this.cam, { fx: to.x + W / 2, fy: to.y + H / 2, z: Math.log(z0) }, 0)
       .fromTo(this.uiAlpha, { v: 0 }, { v: 1, duration: 0.2, ease: 'none' }, 0.05)
       .to(this.cam, { z: Math.log(z1), duration: holdEnd, ease: 'sine.inOut' }, 0);
 
-    const names = CHAOS_DEFAULT_CURSORS.slice(0, 4);
+    // Use all 5 Spider-Verse agents (top-right presence bar shows Deepan + 3 + "+2")
+    const names = CHAOS_DEFAULT_CURSORS.slice(0, 5);
     this.cursors = createCursors(
       this.ui,
       names.length,
@@ -552,60 +560,178 @@ class CanvasStage {
         : null,
     );
     this.root.append(this.avatars);
-    tl.from(this.avatars, { autoAlpha: 0, duration: DUR.base, ease: EASE.out }, 0.1).from(
+    tl.from(this.avatars, { autoAlpha: 0, duration: DUR.base, ease: EASE.out }, 0.08).from(
       this.avatars.children,
-      { scale: POP_SCALE, opacity: 0, duration: DUR.base, ease: EASE.pop, stagger: 0.06 },
-      0.15,
+      { scale: POP_SCALE, opacity: 0, duration: DUR.base, ease: EASE.pop, stagger: 0.05 },
+      0.12,
     );
 
-    // Three collaborators flutter across the miniature frame
-    const spots = [
-      [0.2, 0.25],
-      [0.72, 0.3],
-      [0.32, 0.72],
-    ];
-    this.cursors.slice(0, 3).forEach((c, i) => {
-      const [fx, fy] = spots[i];
-      const tx = to.x + W * fx;
-      const ty = to.y + H * fy;
-      tl.set(c.p, { x: tx + (i % 2 ? 220 : -220) * k, y: ty + (i === 1 ? -110 : 120) * k }, 0)
-        .to(c, { alpha: 1, duration: 0.12 }, 0.08 + i * 0.06)
-        .to(
-          c.p,
-          applyGait(c.name, { x: tx, y: ty, duration: 0.65, ease: 'power2.out' }, { k }),
-          0.08 + i * 0.06,
-        );
-    });
+    const [noir, punk, miles, india, peter] = this.cursors;
 
-    // Main selector cursor picks the Home frame
-    const mainCur = this.cursors[this.cursors.length - 1];
-    const corner = { x: to.x + 22 * k, y: to.y - 10 * k };
+    // Step 1: Spider-Man Noir selects the Home frame (blue border + W × H pill)
+    const corner = { x: to.x + 18 * k, y: to.y - 8 * k };
     this.selOnTo = true;
-    tl.set(mainCur.p, { x: corner.x - 260 * k, y: corner.y - 120 * k }, 0)
-      .to(mainCur, { alpha: 1, duration: 0.1 }, 0)
+    tl.set(noir.p, { x: corner.x - 240 * k, y: corner.y - 100 * k }, 0)
+      .to(noir, { alpha: 1, duration: 0.1 }, 0)
       .to(
-        mainCur.p,
+        noir.p,
         {
-          motionPath: { path: [{ x: corner.x - 80 * k, y: corner.y - 30 * k }, corner], curviness: 1.2 },
-          duration: 0.22,
+          motionPath: { path: [{ x: corner.x - 70 * k, y: corner.y - 26 * k }, corner], curviness: 1.2 },
+          duration: 0.24,
           ease: 'power2.out',
         },
         0,
       )
-      .to(mainCur, { press: 0.8, duration: 0.05, yoyo: true, repeat: 1 }, 0.22)
+      .to(noir, { press: 0.82, duration: 0.05, yoyo: true, repeat: 1 }, 0.24)
       .add(() => {
         gsap
           .timeline()
           .to(this.sel, { alpha: 1, duration: 0.12, ease: 'none' })
           .to(this.sel, { pulse: 1, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.inOut' });
-      }, 0.24)
-      .to(mainCur.p, { x: to.x + to.w * 0.12, y: to.y + to.h * 0.82, duration: 0.6, ease: 'power2.inOut' }, 0.5);
+      }, 0.26);
 
+    // Measure unscaled element rects relative to this.to.el before camera transform updates
+    const frameRect = this.to.el.getBoundingClientRect();
+    const scaleX = frameRect.width > 0 ? frameRect.width / W : 1;
+    const localBox = (el: HTMLElement) => {
+      const r = el.getBoundingClientRect();
+      return {
+        x: (r.left - frameRect.left) / scaleX,
+        y: (r.top - frameRect.top) / scaleX,
+        w: r.width / scaleX,
+        h: r.height / scaleX,
+      };
+    };
+
+    const makeLoaderSel = (cur: StageCursor, box: { x: number; y: number; w: number; h: number }) => {
+      const color = agentInfo(cur.name)?.color || 'var(--accent)';
+      const badgeFont = Math.round(11 * k);
+      const padX = Math.round(6 * k);
+      const padY = Math.round(2 * k);
+      const hs = Math.round(8 * k);
+      const sel = createEl(
+        'div',
+        {
+          class: 'chaos-sel',
+          style: {
+            position: 'absolute',
+            left: `${box.x}px`,
+            top: `${box.y}px`,
+            width: `${box.w}px`,
+            height: `${box.h}px`,
+            '--c': color,
+            borderWidth: `${Math.max(1.5, Math.round(1.5 * k * 10) / 10)}px`,
+            opacity: '0',
+            pointerEvents: 'none',
+            zIndex: '4',
+          },
+        },
+        createEl(
+          'span',
+          {
+            style: {
+              fontSize: `${badgeFont}px`,
+              padding: `${padY}px ${padX}px`,
+              borderRadius: `${Math.round(5 * k)}px`,
+              top: `${Math.round(-badgeFont - padY * 2 - 4 * k)}px`,
+              left: '0px',
+            },
+          },
+          cur.name,
+        ),
+        ...(['tl', 'tr', 'bl', 'br'] as const).map((pos) =>
+          createEl('i', {
+            class: `chaos-sel__h chaos-sel__h--${pos}`,
+            style: { width: `${hs}px`, height: `${hs}px`, margin: `${-hs / 2}px` },
+          }),
+        ),
+      );
+      this.to.el.append(sel);
+      return sel;
+    };
+
+    // Hide hero parts initially and carry them into place with live agent selection boxes
+    const carry = (
+      cur: StageCursor,
+      el: HTMLElement | null,
+      startAt: number,
+      dur: number,
+      dx: number,
+      dy: number,
+      linger = 0.28,
+      firstAppear = false,
+      grabFx = 0.55,
+      grabFy = 0.75,
+    ) => {
+      if (!el) return;
+      const box = localBox(el);
+      if (box.w < 4 || box.h < 4) return;
+      const sel = makeLoaderSel(cur, box);
+      gsap.set(el, { opacity: 0, x: dx, y: dy, scale: 1.06 });
+      gsap.set(sel, { opacity: 0, x: dx, y: dy });
+
+      const grabX = to.x + box.x + box.w * grabFx;
+      const grabY = to.y + box.y + box.h * grabFy;
+      const startX = grabX + dx;
+      const startY = grabY + dy;
+
+      if (firstAppear) {
+        tl.set(cur.p, { x: startX, y: startY }, 0)
+          .to(cur, { alpha: 1, duration: 0.1 }, startAt);
+      } else {
+        tl.to(cur.p, { x: startX, y: startY, duration: Math.min(0.28, Math.max(0.18, startAt * 0.45)), ease: 'power2.out' }, Math.max(0, startAt - 0.24));
+      }
+
+      tl.to(el, { opacity: 1, duration: 0.12, ease: 'none' }, startAt)
+        .to(sel, { opacity: 1, duration: 0.12, ease: 'none' }, startAt)
+        .to(cur, { press: 0.85, duration: 0.06 }, startAt)
+        .to(
+          el,
+          { x: 0, y: 0, scale: 1, duration: dur, ease: 'power3.out' },
+          startAt,
+        )
+        .to(sel, { x: 0, y: 0, duration: dur, ease: 'power3.out' }, startAt)
+        .to(cur.p, { x: grabX, y: grabY, duration: dur, ease: 'power3.out' }, startAt)
+        .to(cur, { press: 1, duration: 0.08 }, startAt + dur)
+        .to(sel, { opacity: 0, duration: 0.22, ease: 'power1.in' }, startAt + dur + linger);
+    };
+
+    const floatObjs = [...this.to.el.querySelectorAll<HTMLElement>('.hero__objects .float-obj')];
+    const heroTitle = this.to.el.querySelector<HTMLElement>('.hero__title');
+    const heroCta = this.to.el.querySelector<HTMLElement>('.hero__cta');
+    const isNarrow = W < BP.tablet;
+    const d = isNarrow ? 0.55 : 1;
+
+    // 1. Spider-Man Noir places keyboard (top-left) right after selecting the frame
+    carry(noir, floatObjs[0] || null, 0.36, 0.58, -110 * d, -70 * d, 0.35, false, 0.58, 0.8);
+    // 2. Spider-Punk carries in the hero title (amber selection box)
+    carry(punk, heroTitle, 0.22, 0.62, -160 * d, 30 * d, 1.05, true, 0.65, 0.6);
+    // 3. Spider-Man India flies in Antigravity (top-center)
+    carry(india, floatObjs[1] || null, 0.42, 0.64, 150 * d, -140 * d, 0.45, true, 0.5, 0.85);
+    // 4. Miles Morales drops in the CTA buttons (cyan selection box)
+    carry(miles, heroCta, 0.54, 0.58, 120 * d, 110 * d, 0.9, true, 0.78, 0.55);
+    // 5. Peter Parker swings in Headphones (bottom-right)
+    carry(peter, floatObjs[4] || null, 0.72, 0.66, 170 * d, 120 * d, 0.42, true, 0.45, 0.82);
+    // 6. Spider-Man Noir slides down and drops Claude Code (bottom-left)
+    carry(noir, floatObjs[3] || null, 1.18, 0.58, -150 * d, 110 * d, 0.45, false, 0.5, 0.8);
+    // 7. Spider-Man India zips across with Spotify (mid-right)
+    carry(india, floatObjs[2] || null, 1.32, 0.58, 180 * d, -40 * d, 0.45, false, 0.48, 0.82);
+
+    // Scatter cursors off frame just before zooming in
     this.cursors.forEach((c, i) => {
-      tl.to(c.p, { x: `+=${(i % 2 ? -1 : 1) * 160 * k}`, y: `+=${120 * k}`, duration: 0.35, ease: 'power2.in' }, 0.98);
+      tl.to(
+        c.p,
+        {
+          x: `+=${(i % 2 ? 1 : -1) * 180 * k}`,
+          y: `+=${(i < 2 ? -1 : 1) * 130 * k}`,
+          duration: 0.42,
+          ease: 'power2.in',
+        },
+        holdEnd - 0.34,
+      );
     });
 
-    tl.to(this.cam, { z: 0, zr: 0, fx: to.x + W / 2, fy: to.y + H / 2, duration: 0.65, ease: EASE.zoomIn }, holdEnd)
+    tl.to(this.cam, { z: 0, zr: 0, fx: to.x + W / 2, fy: to.y + H / 2, duration: 0.7, ease: EASE.zoomIn }, holdEnd)
       .to(this.uiAlpha, { v: 0, duration: 0.2, ease: 'power1.in' }, holdEnd)
       .to(this.avatars, { opacity: 0, duration: 0.2 }, holdEnd);
 
@@ -822,7 +948,7 @@ export function runBootCanvas(): Promise<void> {
       html.classList.remove('is-booting', 'is-pending');
       resolve();
     };
-    const safety = window.setTimeout(finish, 2600);
+    const safety = window.setTimeout(finish, 4600);
     tl.eventCallback('onComplete', finish);
     tl.play(0);
   });
