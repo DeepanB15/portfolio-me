@@ -35,9 +35,9 @@ Complete reference for the portfolio in `c:\Users\Deepan B\Desktop\portfolio`, d
 ### Published Routes ([vite.config.ts](file:///c:/Users/Deepan%20B/Desktop/portfolio/vite.config.ts))
 | Route | File | Barba `namespace` | File Page Group (`fp`) | Canvas Grid (`col, row`) | Title |
 | --- | --- | --- | --- | --- | --- |
-| `/` | [index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/index.html) | `home` | `site` | `(0, 0)` | `Deepan — AI Engineer & Freelancer` |
-| `/work/` | [work/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/index.html) | `work` | `site` | `(1, 0)` | `Selected work — Deepan` |
-| `/about/` | [about/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/about/index.html) | `about` | `site` | `(2, 0)` | `About Deepan — AI Engineer & Freelancer` |
+| `/` | [index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/index.html) | `home` | `site` | `(0, 0)` | `Deepan _ Portfolio` |
+| `/work/` | [work/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/index.html) | `work` | `site` | `(1, 0)` | `Deepan _ Portfolio` |
+| `/about/` | [about/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/about/index.html) | `about` | `site` | `(2, 0)` | `Deepan _ Portfolio` |
 | `/work/kura/` | [work/kura/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/kura/index.html) | `project` | `cases` | `(0, 0)` | `Kura, post-op pet follow-up on WhatsApp — Deepan` |
 | `/work/withings/` | [work/withings/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/withings/index.html) | `project-withings` | `cases` | `(1, 0)` | `Withings Design System, AI-ready — Deepan` |
 | `/work/cgl/` | [work/cgl/index.html](file:///c:/Users/Deepan%20B/Desktop/portfolio/work/cgl/index.html) | `project-cgl` | `cases` | `(2, 0)` | `CGL 94 et 77, tenants’ association website — Deepan` |
